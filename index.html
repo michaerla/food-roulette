@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#e9e9ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#16131b" media="(prefers-color-scheme: dark)" />
+  <title>Micha Food Roulette</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23cf461a'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23f7f4f9'/%3E%3Cpath d='M32 35 L32 17 A18 18 0 0 1 50 35 Z' fill='%23ffb597'/%3E%3Cpath d='M32 35 L50 35 A18 18 0 0 1 32 53 Z' fill='%23e0527a'/%3E%3Cpath d='M32 35 L32 53 A18 18 0 0 1 14 35 Z' fill='%23cdb4f0'/%3E%3Cpath d='M32 35 L14 35 A18 18 0 0 1 32 17 Z' fill='%23f9d8a7'/%3E%3Ccircle cx='32' cy='35' r='5' fill='%232b2b2e'/%3E%3Ccircle cx='32' cy='35' r='2' fill='%23ffffff'/%3E%3Cpath d='M32 20 L27 9 H37 Z' fill='%232b2b2e'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23cf461a'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23f7f4f9'/%3E%3Cpath d='M32 35 L32 17 A18 18 0 0 1 50 35 Z' fill='%23ffb597'/%3E%3Cpath d='M32 35 L50 35 A18 18 0 0 1 32 53 Z' fill='%23e0527a'/%3E%3Cpath d='M32 35 L32 53 A18 18 0 0 1 14 35 Z' fill='%23cdb4f0'/%3E%3Cpath d='M32 35 L14 35 A18 18 0 0 1 32 17 Z' fill='%23f9d8a7'/%3E%3Ccircle cx='32' cy='35' r='5' fill='%232b2b2e'/%3E%3Ccircle cx='32' cy='35' r='2' fill='%23ffffff'/%3E%3Cpath d='M32 20 L27 9 H37 Z' fill='%232b2b2e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e9e9ec;
+      --bg-elevated: rgba(255, 255, 255, 0.55);
+      --bg-subtle: rgba(255, 255, 255, 0.4);
+      --bg-hover: rgba(255, 255, 255, 0.72);
+      --border: rgba(255, 255, 255, 0.85);
+      --border-strong: rgba(120, 90, 140, 0.16);
+      --text: #2b2b2e;
+      --text-muted: #6f6f78;
+      --text-faint: #84848f;
+      --accent: #cf461a;
+      --accent-hover: #b83c14;
+      --accent-active: #a03310;
+      --accent-soft: rgba(242, 106, 61, 0.14);
+      --accent-text: #ffffff;
+      --treat-bg: rgba(255, 214, 150, 0.45);
+      --treat-border: rgba(235, 178, 84, 0.55);
+      --treat-text: #854d00;
+      --today-bg: rgba(242, 106, 61, 0.14);
+      --today-text: #b83c14;
+      --weekend-tint: rgba(205, 180, 240, 0.22);
+      --tag-bg: rgba(255, 255, 255, 0.7);
+      --tag-text: #5a5263;
+      --lock-bg: #ffffff;
+      --lock-text: #cf461a;
+      --danger: #b83227;
+      --danger-soft: rgba(224, 82, 122, 0.14);
+      --ok: #2d7a4d;
+      --shadow-sm: 0 4px 16px rgba(120, 90, 140, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow: 0 10px 40px rgba(120, 90, 140, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --shadow-lg: 0 24px 60px rgba(80, 56, 102, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --radius: 32px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --radius-pill: 999px;
+      /* Additional glassmorphism tokens */
+      --glass-blur: blur(24px) saturate(1.2);
+      --btn-glass: rgba(255, 255, 255, 0.62);
+      --btn-glass-hover: rgba(255, 255, 255, 0.84);
+      --input-bg: rgba(255, 255, 255, 0.68);
+      --input-inset: inset 0 1px 3px rgba(120, 90, 140, 0.09), 0 1px 0 rgba(255, 255, 255, 0.8);
+      --divider: rgba(120, 90, 140, 0.11);
+      --dot-color: rgba(120, 90, 140, 0.12);
+      --switch-track: rgba(111, 111, 120, 0.24);
+      --weekend-badge-bg: rgba(205, 180, 240, 0.42);
+      --weekend-badge-text: #563e78;
+      --accent-glow: 0 0 0 1px rgba(242, 106, 61, 0.34), 0 12px 38px rgba(242, 106, 61, 0.14);
+      --orb-shadow: 0 10px 24px rgba(224, 82, 122, 0.30), 0 3px 10px rgba(242, 106, 61, 0.22);
+      --modal-overlay: rgba(30, 20, 40, 0.35);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16131b;
+        --bg-elevated: rgba(40, 34, 52, 0.55);
+        --bg-subtle: rgba(255, 255, 255, 0.06);
+        --bg-hover: rgba(255, 255, 255, 0.12);
+        --border: rgba(255, 255, 255, 0.10);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --text: #f4eef7;
+        --text-muted: #b4abc0;
+        --text-faint: #90869f;
+        --accent: #ff7d4f;
+        --accent-hover: #ff9169;
+        --accent-active: #eb6a3d;
+        --accent-soft: rgba(255, 125, 79, 0.16);
+        --accent-text: #1c120d;
+        --treat-bg: rgba(244, 198, 110, 0.16);
+        --treat-border: rgba(244, 198, 110, 0.38);
+        --treat-text: #f7cf7c;
+        --today-bg: rgba(255, 125, 79, 0.20);
+        --today-text: #ffa280;
+        --weekend-tint: rgba(164, 128, 214, 0.14);
+        --tag-bg: rgba(255, 255, 255, 0.10);
+        --tag-text: #ddd3e8;
+        --lock-bg: rgba(255, 255, 255, 0.94);
+        --lock-text: #cf461a;
+        --danger: #ff8c8c;
+        --danger-soft: rgba(255, 108, 130, 0.18);
+        --ok: #7bd69f;
+        --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        --shadow: 0 12px 40px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        --shadow-lg: 0 26px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        --btn-glass: rgba(255, 255, 255, 0.08);
+        --btn-glass-hover: rgba(255, 255, 255, 0.15);
+        --input-bg: rgba(255, 255, 255, 0.07);
+        --input-inset: inset 0 1px 3px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255, 255, 255, 0.05);
+        --divider: rgba(255, 255, 255, 0.08);
+        --dot-color: rgba(220, 200, 240, 0.11);
+        --switch-track: rgba(255, 255, 255, 0.18);
+        --weekend-badge-bg: rgba(188, 152, 236, 0.22);
+        --weekend-badge-text: #dfd0f5;
+        --accent-glow: 0 0 0 1px rgba(255, 125, 79, 0.42), 0 14px 40px rgba(255, 125, 79, 0.16);
+        --orb-shadow: 0 10px 28px rgba(242, 106, 61, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.14);
+        --modal-overlay: rgba(14, 10, 20, 0.56);
+        color-scheme: dark;
+      }
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      :root {
+        --bg-elevated: rgba(255, 255, 255, 0.88);
+        --bg-subtle: rgba(255, 255, 255, 0.80);
+        --bg-hover: rgba(255, 255, 255, 0.94);
+        --btn-glass: rgba(255, 255, 255, 0.88);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-elevated: rgba(40, 34, 52, 0.92);
+          --bg-subtle: rgba(48, 40, 62, 0.88);
+          --bg-hover: rgba(60, 50, 76, 0.94);
+          --btn-glass: rgba(48, 40, 62, 0.90);
+        }
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(60% 50% at 15% 100%, #f1b7bd, transparent 70%),
+        radial-gradient(55% 50% at 90% 100%, #cdb4f0, transparent 70%);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(44px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #16131b;
+        background-image:
+          radial-gradient(65% 55% at 15% 100%, rgba(162, 86, 128, 0.24), transparent 70%),
+          radial-gradient(60% 55% at 88% 100%, rgba(118, 78, 168, 0.30), transparent 72%),
+          linear-gradient(180deg, #16131b 0%, #241b30 55%, #3a2748 100%);
+      }
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header & Greeting Hero */
+    .hero {
+      padding: 12px 2px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 28% 24%, #ffb597 0%, #f26a3d 52%, #e0527a 100%);
+      color: rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--orb-shadow);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.32rem, 3.2vw, 1.78rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+
+    .hero h1 .brand-light {
+      font-weight: 300;
+    }
+
+    .hero p.hero-sub {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 400;
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .greeting-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 24px;
+      text-align: center;
+    }
+
+    .greeting-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 9px 9px;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 92%);
+    }
+
+    .greeting-text {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: clamp(1.22rem, 3.3vw, 1.65rem);
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .greeting-light {
+      font-weight: 300;
+      display: inline;
+      color: var(--text-muted);
+    }
+
+    .greeting-bold {
+      font-weight: 600;
+      display: inline;
+    }
+
+    /* Action Bar */
+    .action-bar {
+      position: sticky;
+      top: max(10px, env(safe-area-inset-top));
+      z-index: 20;
+      margin: 14px 0 24px;
+      padding: 8px;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--btn-glass);
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 500;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--btn-glass-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: var(--accent-text);
+      font-weight: 600;
+      padding: 0 22px;
+      box-shadow: 0 8px 22px rgba(207, 70, 26, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      box-shadow: 0 10px 26px rgba(207, 70, 26, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--accent-active);
+    }
+
+    .btn-tonight {
+      background: var(--bg-subtle);
+      border-color: var(--border);
+      color: var(--today-text);
+      font-weight: 600;
+    }
+
+    .btn-tonight:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: rgba(242, 106, 61, 0.28);
+    }
+
+    .btn-copy,
+    .btn-db {
+      background: rgba(255, 255, 255, 0.36);
+      border-color: var(--border);
+      font-weight: 500;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-copy,
+      .btn-db {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .btn {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      }
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(224, 82, 122, 0.30);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(224, 82, 122, 0.24);
+    }
+
+    .treat-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 8px 0 16px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .treat-control select {
+      border: none;
+      background: var(--btn-glass);
+      color: var(--text);
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      min-height: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      cursor: pointer;
+      box-shadow: var(--input-inset);
+    }
+
+    .action-spacer {
+      flex: 1 1 auto;
+    }
+
+    /* Views & Database Toolbar */
+    .view[hidden] {
+      display: none !important;
+    }
+
+    .db-toolbar {
+      position: sticky;
+      top: max(10px, env(safe-area-inset-top));
+      z-index: 20;
+      margin: 14px 0 24px;
+      padding: 8px;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .section-note {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* Schedule Grid */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 16px;
+    }
+
+    .day-card {
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 200ms ease, box-shadow 200ms ease;
+      animation: cardFadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .day-card:nth-child(1) { animation-delay: 0ms; }
+    .day-card:nth-child(2) { animation-delay: 40ms; }
+    .day-card:nth-child(3) { animation-delay: 80ms; }
+    .day-card:nth-child(4) { animation-delay: 120ms; }
+    .day-card:nth-child(5) { animation-delay: 160ms; }
+    .day-card:nth-child(6) { animation-delay: 200ms; }
+    .day-card:nth-child(7) { animation-delay: 240ms; }
+
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .day-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .day-card.is-weekend {
+      background:
+        linear-gradient(155deg, rgba(205, 180, 240, 0.24), rgba(241, 183, 189, 0.16)),
+        var(--bg-elevated);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .day-card.is-weekend {
+        background:
+          linear-gradient(155deg, rgba(164, 128, 214, 0.18), rgba(224, 114, 146, 0.10)),
+          var(--bg-elevated);
+      }
+    }
+
+    .day-card.is-today {
+      border-color: rgba(242, 106, 61, 0.42);
+      box-shadow: var(--accent-glow);
+    }
+
+    .day-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .day-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 1.02rem;
+      letter-spacing: -0.015em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-today {
+      background: var(--today-bg);
+      color: var(--today-text);
+    }
+
+    .badge-weekend {
+      background: var(--weekend-badge-bg);
+      color: var(--weekend-badge-text);
+    }
+
+    .badge-treat {
+      background: var(--treat-bg);
+      color: var(--treat-text);
+      border: 1px solid var(--treat-border);
+      text-transform: uppercase;
+    }
+
+    .badge-rule {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .slots {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 8px 10px;
+    }
+
+    .slot-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      grid-template-areas:
+        "thumb label actions"
+        "thumb main  actions";
+      column-gap: 12px;
+      row-gap: 1px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      transition: transform 200ms ease, background-color 200ms ease;
+    }
+
+    .slot-row:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .slot-row.is-treat {
+      background: var(--treat-bg);
+    }
+
+    .slot-row.is-treat:hover {
+      background: rgba(255, 214, 150, 0.56);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .slot-row.is-treat:hover {
+        background: rgba(244, 198, 110, 0.22);
+      }
+    }
+
+    .slot-row.is-locked {
+      background: var(--bg-subtle);
+    }
+
+    /* Abstract pastel thumbnails per meal slot */
+    .slot-row::before {
+      content: "";
+      grid-area: thumb;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.65), 0 4px 12px rgba(120, 90, 140, 0.12);
+      filter: saturate(1.06);
+    }
+
+    .slot-row:nth-child(1)::before {
+      background:
+        radial-gradient(circle at 30% 28%, #fff1a8 0%, transparent 56%),
+        radial-gradient(circle at 75% 78%, #f6a27e 0%, transparent 62%),
+        linear-gradient(145deg, #ffe29f 0%, #ffb597 100%);
+    }
+
+    .slot-row:nth-child(2)::before {
+      background:
+        radial-gradient(circle at 28% 30%, #c6ebd2 0%, transparent 58%),
+        radial-gradient(circle at 76% 74%, #f7a26f 0%, transparent 60%),
+        linear-gradient(145deg, #b8e3c5 0%, #f9c89b 100%);
+    }
+
+    .slot-row:nth-child(3)::before {
+      background:
+        radial-gradient(circle at 26% 28%, #a9ccf8 0%, transparent 58%),
+        radial-gradient(circle at 78% 72%, #f1a7c4 0%, transparent 60%),
+        linear-gradient(145deg, #c3b6f2 0%, #f2b1c9 100%);
+    }
+
+    .slot-row.is-treat::before {
+      box-shadow:
+        0 0 0 2.5px rgba(242, 190, 96, 0.92),
+        0 0 0 5px rgba(255, 224, 160, 0.45),
+        inset 0 1px 4px rgba(255, 255, 255, 0.72);
+    }
+
+    .slot-label {
+      grid-area: label;
+      align-self: end;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+    }
+
+    .slot-main {
+      grid-area: main;
+      align-self: start;
+      min-width: 0;
+    }
+
+    .slot-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+    }
+
+    .slot-name {
+      font-weight: 500;
+      font-size: 0.94rem;
+      line-height: 1.32;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .slot-place {
+      margin-top: 2px;
+      font-size: 0.77rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .slot-empty {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .slot-empty::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.45;
+      flex-shrink: 0;
+    }
+
+    .slot-actions {
+      grid-area: actions;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--btn-glass);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(120, 90, 140, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .icon-btn {
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    /* Expand touch hit target to >= 44px */
+    .icon-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+    }
+
+    .icon-btn svg {
+      stroke-width: 1.75;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--btn-glass-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.is-locked {
+      background: var(--lock-bg);
+      color: var(--lock-text);
+      border-color: rgba(242, 106, 61, 0.26);
+      box-shadow: 0 4px 14px rgba(242, 106, 61, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .icon-btn.is-locked:hover:not(:disabled) {
+      background: var(--lock-bg);
+      color: var(--lock-text);
+    }
+
+    .icon-btn.btn-del:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(224, 82, 122, 0.32);
+    }
+
+    .slot-pop {
+      animation: slotPop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slotPop {
+      0% { transform: translateY(4px) scale(0.98); opacity: 0.35; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .spin-once svg {
+      animation: spin360 440ms cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Card Panels */
+    .panel {
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    /* Database Section */
+    .rating-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      background: var(--bg-subtle);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rating-legend strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .db-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .db-group {
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .db-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 22px 13px;
+      border-bottom: 1px solid var(--divider);
+      background: var(--bg-subtle);
+    }
+
+    .db-group-head.cat-x {
+      background: var(--treat-bg);
+    }
+
+    .db-group-title {
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-group-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .db-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .db-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 10px 14px;
+      align-items: center;
+      padding: 13px 20px;
+      border-bottom: 1px solid var(--divider);
+      transition: background-color 200ms ease, opacity 200ms ease;
+    }
+
+    .db-item:last-child {
+      border-bottom: none;
+    }
+
+    .db-item:hover {
+      background: var(--bg-subtle);
+    }
+
+    .db-item.is-off {
+      opacity: 0.50;
+    }
+
+    .db-item.is-off .db-name,
+    .db-item.is-off .db-place {
+      text-decoration: line-through;
+    }
+
+    /* CSS-only Toggle Switch for database items */
+    .check-wrap {
+      display: grid;
+      place-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      margin: -6px 0 -6px -6px;
+    }
+
+    .check-wrap input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 42px;
+      height: 24px;
+      border-radius: var(--radius-pill);
+      background: var(--switch-track);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      margin: 0;
+      transition: background-color 200ms ease, border-color 200ms ease;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .check-wrap input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(40, 30, 50, 0.2);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .check-wrap input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .check-wrap input[type="checkbox"]:checked::after {
+      transform: translateX(18px);
+    }
+
+    .db-info {
+      min-width: 0;
+    }
+
+    .db-name-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 7px;
+    }
+
+    .db-name {
+      font-weight: 500;
+      font-size: 0.94rem;
+      line-height: 1.32;
+      word-break: break-word;
+    }
+
+    .db-place {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .db-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rating-select {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--btn-glass);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--input-inset);
+      transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .rating-select[data-rating="1"] {
+      background: var(--accent-soft);
+      border-color: rgba(242, 106, 61, 0.34);
+      color: var(--today-text);
+      font-weight: 600;
+    }
+
+    .rating-select[data-rating="3"] {
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+    }
+
+    .db-empty {
+      padding: 22px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .db-empty::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.4;
+      flex-shrink: 0;
+    }
+
+    /* Forms ("Ask Anything" soft rounded fields) */
+    .form-card {
+      scroll-margin-top: 96px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding-left: 6px;
+    }
+
+    .field input[type="text"],
+    .field select,
+    .backup-area {
+      min-height: 46px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      box-shadow: var(--input-inset);
+      transition: box-shadow 200ms ease, background-color 200ms ease;
+      width: 100%;
+    }
+
+    .field input[type="text"]::placeholder,
+    .backup-area::placeholder {
+      color: var(--text-faint);
+    }
+
+    .field input[type="text"]:focus,
+    .field select:focus,
+    .backup-area:focus {
+      outline: none;
+      background: var(--btn-glass-hover);
+      box-shadow: 0 0 0 2px rgba(242, 106, 61, 0.35), var(--input-inset);
+    }
+
+    .checks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 22px;
+      align-items: center;
+      padding: 2px 4px;
+    }
+
+    /* CSS-only small switch for form rule checkboxes */
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 44px;
+      color: var(--text);
+    }
+
+    .check-label input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 36px;
+      height: 20px;
+      border-radius: var(--radius-pill);
+      background: var(--switch-track);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      margin: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 200ms ease;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .check-label input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(40, 30, 50, 0.22);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .check-label input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .check-label input[type="checkbox"]:checked::after {
+      transform: translateX(16px);
+    }
+
+    .inline-hint {
+      font-size: 0.8rem;
+      color: var(--treat-text);
+      background: var(--treat-bg);
+      border: 1px solid var(--treat-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 14px;
+      margin-top: 4px;
+    }
+
+    .inline-hint:empty {
+      display: none;
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* Backup */
+    .backup-area {
+      min-height: 164px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      resize: vertical;
+      background-color: var(--input-bg);
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 9px 9px;
+      padding: 14px 16px;
+    }
+
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      padding: 8px 0;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 200ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      animation: modalUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .modal-card {
+        background: rgba(40, 34, 52, 0.80);
+      }
+    }
+
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .modal-card {
+        background: rgba(255, 255, 255, 0.96);
+      }
+      @media (prefers-color-scheme: dark) {
+        .modal-card {
+          background: rgba(40, 34, 52, 0.96);
+        }
+      }
+    }
+
+    @keyframes modalUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    /* Roulette Stage */
+    .roulette-stage {
+      position: relative;
+      text-align: center;
+      padding: 36px 20px;
+      border-radius: var(--radius-md);
+      background:
+        radial-gradient(65% 60% at 22% 18%, rgba(255, 181, 151, 0.55), transparent 72%),
+        radial-gradient(65% 60% at 82% 84%, rgba(205, 180, 240, 0.55), transparent 72%),
+        var(--bg-subtle);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      margin-bottom: 18px;
+      min-height: 186px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+      transition: box-shadow 260ms ease, border-color 260ms ease, background 260ms ease;
+    }
+
+    /* Decorative blurred orb behind roulette text */
+    .roulette-stage::before {
+      content: "";
+      position: absolute;
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, #ffb597 0%, #f26a3d 55%, #e0527a 100%);
+      opacity: 0.24;
+      filter: blur(18px);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    .roulette-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .roulette-stage.is-spinning::before {
+      opacity: 0.36;
+      transform: translate(-50%, -50%) scale(1.14);
+    }
+
+    .roulette-stage.is-winner {
+      border-color: rgba(242, 106, 61, 0.45);
+      box-shadow: 0 0 0 1px rgba(242, 106, 61, 0.22), 0 14px 36px rgba(242, 106, 61, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      animation: winnerStage 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .roulette-stage.is-treat.is-winner {
+      border-color: var(--treat-border);
+      background:
+        radial-gradient(70% 65% at 24% 20%, rgba(255, 224, 150, 0.72), transparent 72%),
+        radial-gradient(65% 60% at 80% 82%, rgba(246, 178, 107, 0.45), transparent 72%),
+        var(--bg-subtle);
+      box-shadow: 0 0 0 1px rgba(235, 178, 84, 0.4), 0 14px 36px rgba(235, 178, 84, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .roulette-stage.is-treat.is-winner::before {
+      background: radial-gradient(circle at 30% 28%, #ffe599 0%, #f2b44b 58%, #e69138 100%);
+      opacity: 0.36;
+    }
+
+    @keyframes winnerStage {
+      from { transform: scale(0.96); }
+      to { transform: scale(1); }
+    }
+
+    .roulette-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .roulette-name {
+      font-size: clamp(1.28rem, 4.8vw, 1.65rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      transition: transform 150ms ease, opacity 150ms ease;
+    }
+
+    .roulette-stage.is-spinning .roulette-name {
+      opacity: 0.76;
+      transform: scale(0.97);
+    }
+
+    .roulette-place {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      min-height: 1.3em;
+    }
+
+    .roulette-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .roulette-subnote {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .roulette-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .roulette-actions .btn-primary {
+      flex: 1 1 150px;
+    }
+
+    /* Confirm Modal Text */
+    .confirm-text {
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .confirm-text strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 90;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .toast {
+        background: rgba(40, 34, 52, 0.86);
+      }
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 680px) {
+      body {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(38px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+      }
+
+      .hero {
+        padding-top: 6px;
+        gap: 12px;
+      }
+
+      .greeting-card {
+        padding: 20px 18px;
+        border-radius: 28px;
+      }
+
+      .action-bar,
+      .db-toolbar {
+        position: static;
+        border-radius: 28px;
+        padding: 10px;
+      }
+
+      .action-bar .btn-primary {
+        flex: 1 1 100%;
+      }
+
+      .action-bar .treat-control {
+        flex: 1 1 auto;
+        justify-content: space-between;
+      }
+
+      .action-spacer {
+        display: none;
+      }
+
+      .action-bar .btn-tonight {
+        flex: 1 1 100%;
+      }
+
+      .action-bar .btn-copy,
+      .action-bar .btn-db {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .db-toolbar .btn {
+        flex: 1 1 calc(50% - 4px);
+      }
+
+      .schedule-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .day-card {
+        border-radius: 28px;
+      }
+
+      .slot-row {
+        padding: 10px 8px;
+        column-gap: 10px;
+      }
+
+      .db-item {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        padding: 13px 16px;
+      }
+
+      .db-controls {
+        grid-column: 2;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .rating-select {
+        flex: 1 1 140px;
+        max-width: 210px;
+        min-height: 40px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 18px;
+        border-radius: 28px;
+      }
+
+      .modal-backdrop {
+        align-items: flex-end;
+      }
+
+      .modal-card {
+        border-radius: 32px 32px 20px 20px;
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="7.5" stroke-opacity="0.88"></circle>
+              <path d="M12 5.5v15M4.5 13h15" stroke-opacity="0.5"></path>
+              <circle cx="12" cy="13" r="1.5" fill="currentColor" stroke="none"></circle>
+              <path d="M12 6.8l-1.6-3h3.2z" fill="currentColor" stroke="none"></path>
+            </svg>
+          </div>
+          <div>
+            <h1><span class="brand-light">Micha</span> Food Roulette</h1>
+            <p class="hero-sub">Jadwal makan 7 hari tanpa bingung pilih menu favorit.</p>
+          </div>
+        </div>
+        <div class="hero-meta" id="heroMeta">
+          <strong id="metaActiveCount">0</strong> menu aktif
+        </div>
+      </div>
+
+      <div class="greeting-card">
+        <p class="greeting-text">
+          <span class="greeting-light" id="greetingLead">Selamat pagi,</span>
+          <strong class="greeting-bold">mau makan apa hari ini?</strong>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <div id="viewSchedule" class="view">
+        <div class="action-bar" role="toolbar" aria-label="Aksi utama">
+          <button type="button" class="btn btn-primary" id="btnGenerate">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <path d="M21 3v6h-6"></path>
+            </svg>
+            Acak minggu ini
+          </button>
+
+          <label class="treat-control" for="treatCount">
+            <span>Treat/minggu</span>
+            <select id="treatCount" aria-label="Jumlah treat per minggu">
+              <option value="0">0</option>
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+            </select>
+          </label>
+
+          <button type="button" class="btn btn-tonight" id="btnTonight">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            Roulette sekarang
+          </button>
+
+          <span class="action-spacer"></span>
+
+          <button type="button" class="btn btn-copy" id="btnCopy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2.5"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Salin teks
+          </button>
+
+          <button type="button" class="btn btn-db" id="btnOpenDb">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="5" rx="8" ry="3"></ellipse>
+              <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"></path>
+              <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+            Database menu
+          </button>
+        </div>
+
+        <section class="section" style="margin-top: 8px;" aria-labelledby="scheduleHeading">
+          <div class="section-head">
+            <h2 id="scheduleHeading">Jadwal minggu ini</h2>
+            <p class="section-note">Kunci menu yang cocok, lalu acak ulang sisanya.</p>
+          </div>
+          <div class="schedule-grid" id="scheduleGrid"></div>
+        </section>
+      </div>
+
+      <div id="viewDatabase" class="view" hidden>
+        <div class="db-toolbar" role="toolbar" aria-label="Navigasi database">
+          <button type="button" class="btn" id="btnBackSchedule">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+            Kembali ke jadwal
+          </button>
+
+          <button type="button" class="btn btn-primary" id="btnJumpAdd">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            Tambah menu
+          </button>
+        </div>
+
+        <section class="section" style="margin-top: 8px;" aria-labelledby="dbHeading">
+          <div class="section-head">
+            <h2 id="dbHeading">Database makanan</h2>
+            <p class="section-note">Aktifkan atau nonaktifkan menu dari acakan.</p>
+          </div>
+          <div class="rating-legend">
+            <span><strong>Pengaruh rating:</strong> rating 1 muncul sekitar <strong>3x</strong> lebih sering, rating 2 normal (1x), rating 3 sekitar <strong>sepertiganya</strong> (0.35x).</span>
+          </div>
+          <div class="db-groups" id="dbGroups"></div>
+        </section>
+
+        <section class="section" aria-labelledby="addHeading">
+          <div class="section-head">
+            <h2 id="addHeading">Tambah menu baru</h2>
+            <p class="section-note">Langsung ikut diacak di putaran berikutnya.</p>
+          </div>
+          <form class="panel form-card" id="addForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="addName">Nama menu *</label>
+                <input id="addName" type="text" placeholder="Contoh: Sate Taichan" required />
+              </div>
+              <div class="field">
+                <label for="addPlace">Tempat (opsional)</label>
+                <input id="addPlace" type="text" placeholder="Contoh: Senayan / Tebet" />
+              </div>
+              <div class="field">
+                <label for="addCat">Kategori</label>
+                <select id="addCat">
+                  <option value="b">Sarapan</option>
+                  <option value="m" selected>Lunch / Dinner</option>
+                  <option value="x">Treat weekend</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="addRating">Rating</label>
+                <select id="addRating">
+                  <option value="1">Suka banget</option>
+                  <option value="2" selected>Biasa aja</option>
+                  <option value="3">Sedikit dikurangi</option>
+                </select>
+              </div>
+              <div class="field full">
+                <div class="checks-row">
+                  <label class="check-label" for="addWd">
+                    <input id="addWd" type="checkbox" />
+                    <span>Hanya hari kerja (Sen–Jum)</span>
+                  </label>
+                  <label class="check-label" for="addEv">
+                    <input id="addEv" type="checkbox" />
+                    <span>Hanya malam</span>
+                  </label>
+                </div>
+                <div class="inline-hint" id="addHint"></div>
+              </div>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Tambah menu
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="section" aria-labelledby="backupHeading">
+          <div class="section-head">
+            <h2 id="backupHeading">Cadangan data</h2>
+            <p class="section-note">Ekspor atau impor database menu dalam JSON.</p>
+          </div>
+          <div class="panel">
+            <textarea class="backup-area" id="backupText" placeholder='Klik "Tampilkan JSON" untuk melihat cadangan database, atau tempel JSON di sini lalu klik "Muat dari JSON".'></textarea>
+            <div class="backup-actions">
+              <button type="button" class="btn" id="btnExportJson">Tampilkan JSON</button>
+              <button type="button" class="btn" id="btnImportJson">Muat dari JSON</button>
+              <button type="button" class="btn" id="btnCopyJson">Salin JSON</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>Micha Food Roulette · Tersimpan otomatis di perangkat ini</footer>
+  </div>
+
+  <!-- Now Roulette Modal -->
+  <div class="modal-backdrop" id="tonightModal" role="dialog" aria-modal="true" aria-labelledby="tonightTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="tonightTitle">Roulette sekarang</h3>
+        <button type="button" class="icon-btn" data-close="tonightModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="roulette-stage" id="rouletteStage">
+        <div class="roulette-kicker" id="rouletteKicker">Waktu makan</div>
+        <div class="roulette-name" id="rouletteName">Siap diputar</div>
+        <div class="roulette-place" id="roulettePlace"></div>
+        <div class="roulette-badges" id="rouletteBadges"></div>
+        <div class="roulette-subnote" id="rouletteSubnote">Terdeteksi otomatis dari jam perangkat</div>
+      </div>
+      <div class="roulette-actions">
+        <button type="button" class="btn btn-primary" id="btnSpinAgain">Putar lagi</button>
+        <button type="button" class="btn" id="btnApplyTonight">Pakai di jadwal</button>
+        <button type="button" class="btn" data-close="tonightModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Item Modal -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="editTitle">Edit menu</h3>
+        <button type="button" class="icon-btn" data-close="editModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <form id="editForm">
+        <input type="hidden" id="editIndex" />
+        <div class="form-grid">
+          <div class="field full">
+            <label for="editName">Nama menu *</label>
+            <input id="editName" type="text" required />
+          </div>
+          <div class="field full">
+            <label for="editPlace">Tempat (opsional)</label>
+            <input id="editPlace" type="text" />
+          </div>
+          <div class="field">
+            <label for="editCat">Kategori</label>
+            <select id="editCat">
+              <option value="b">Sarapan</option>
+              <option value="m">Lunch / Dinner</option>
+              <option value="x">Treat weekend</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editRating">Rating</label>
+            <select id="editRating">
+              <option value="1">Suka banget</option>
+              <option value="2">Biasa aja</option>
+              <option value="3">Sedikit dikurangi</option>
+            </select>
+          </div>
+          <div class="field full">
+            <div class="checks-row">
+              <label class="check-label" for="editWd">
+                <input id="editWd" type="checkbox" />
+                <span>Hanya hari kerja (Sen–Jum)</span>
+              </label>
+              <label class="check-label" for="editEv">
+                <input id="editEv" type="checkbox" />
+                <span>Hanya malam</span>
+              </label>
+            </div>
+            <div class="inline-hint" id="editHint"></div>
+          </div>
+        </div>
+        <div class="form-footer" style="margin-top: 14px;">
+          <button type="button" class="btn" data-close="editModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Hapus menu?</h3>
+        <button type="button" class="icon-btn" data-close="confirmModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="form-footer">
+        <button type="button" class="btn" data-close="confirmModal">Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDelete">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "meal-v1";
+      const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+      const SLOTS = ["Sarapan", "Makan siang", "Makan malam"];
+      const SLOT_SHORT = ["Sarapan", "Siang", "Malam"];
+      const RW = { 1: 3, 2: 1, 3: 0.35 };
+      const CATEGORIES = [
+        { key: "b", label: "Sarapan" },
+        { key: "m", label: "Lunch / Dinner" },
+        { key: "x", label: "Treat weekend" }
+      ];
+
+      const SEED_ITEMS = [
+        // Sarapan (t="b")
+        { n: "Bubur ayam", p: "depan Bassura", t: "b", r: 2, wd: false, ev: false, on: true },
+        { n: "Indomie", p: "warkop (any warkop)", t: "b", r: 2, wd: false, ev: false, on: true },
+        { n: "Telur setengah matang", p: "warkop (any warkop)", t: "b", r: 2, wd: false, ev: false, on: true },
+        { n: "Bubur kacang ijo", p: "warkop (any warkop)", t: "b", r: 2, wd: false, ev: false, on: true },
+        { n: "Nasi uduk / lontong sayur", p: "belakang Pakuwon", t: "b", r: 2, wd: false, ev: false, on: true },
+
+        // Lunch/Dinner (t="m")
+        { n: "Roscik", p: "", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Soto Mie", p: "Bang Komar, Tebet", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Soto Betawi", p: "Bang Komar, Tebet", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Sate Padang", p: "Ajo Rustam, Pisangan", t: "m", r: 2, wd: false, ev: true, on: true },
+        { n: "Ayam Tempong", p: "Tower C Bassura", t: "m", r: 2, wd: true, ev: false, on: true },
+        { n: "Soto Daging", p: "Seger Poniyem", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Nasi Bebek", p: "Sinjay, Bea Cukai", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Nasi Bebek", p: "Mak Isa, Klender", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Bakmi Pangsit / Bakso", p: "Sewu Mangkok, Klender", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Bakmi / Bakso", p: "Bakmi BBT", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Paru Cobek", p: "Just Eat, Bassura", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Pecel ayam / lele", p: "Rantau, Bassura", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Sayur Asem", p: "Warung Persahabatan, Rawamangun", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Warung Sambel Atom", p: "Tebet", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Bubur / Nasi Goreng Cirebon", p: "Rawamangun", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Masak Indomie sendiri", p: "di rumah", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Kebab Monster + snack lain", p: "", t: "m", r: 2, wd: false, ev: false, on: true },
+        { n: "Catering Ayu", p: "", t: "m", r: 2, wd: true, ev: false, on: true },
+        { n: "Nasgor Gila", p: "Lapangan Ros", t: "m", r: 2, wd: false, ev: false, on: true },
+
+        // Treat weekend (t="x")
+        { n: "Paru Mercon", p: "Lima Suap, Tebet", t: "x", r: 2, wd: false, ev: false, on: true },
+        { n: "Skypasta", p: "Tebet", t: "x", r: 2, wd: false, ev: false, on: true },
+        { n: "Marugame Udon", p: "", t: "x", r: 2, wd: false, ev: false, on: true }
+      ];
+
+      // SVG Icons
+      const ICON_LOCK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+      const ICON_UNLOCK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.6-1.7"></path></svg>';
+      const ICON_REFRESH = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>';
+      const ICON_EDIT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>';
+      const ICON_TRASH = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>';
+
+      let state = {
+        items: [],
+        plan: makeEmptyGrid(null),
+        lock: makeEmptyGrid(false),
+        treatCount: 1
+      };
+
+      let pendingDeleteIdx = null;
+      let tonightResultIdx = null;
+      let tonightResultDay = 0;
+      let tonightResultSlot = 2;
+      let tonightTimer = null;
+      let toastTimer = null;
+
+      // Helpers
+      function makeEmptyGrid(val) {
+        return Array.from({ length: 7 }, () => [val, val, val]);
+      }
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeItem(raw) {
+        if (!raw || typeof raw !== "object") return null;
+        const name = typeof raw.n === "string" ? raw.n.trim() : "";
+        if (!name) return null;
+        const t = raw.t === "b" || raw.t === "m" || raw.t === "x" ? raw.t : "m";
+        const rNum = Number(raw.r);
+        const r = rNum === 1 || rNum === 2 || rNum === 3 ? rNum : 2;
+        return {
+          n: name,
+          p: typeof raw.p === "string" ? raw.p.trim() : "",
+          t: t,
+          r: r,
+          wd: Boolean(raw.wd),
+          ev: Boolean(raw.ev),
+          on: raw.on === false ? false : true
+        };
+      }
+
+      function cloneCleanItems(items) {
+        return items.map((it) => ({
+          n: it.n,
+          p: it.p || "",
+          t: it.t,
+          r: it.r,
+          wd: Boolean(it.wd),
+          ev: Boolean(it.ev),
+          on: Boolean(it.on)
+        }));
+      }
+
+      function getTodayIndex() {
+        // JS getDay(): 0=Minggu, 1=Senin ... 6=Sabtu -> App index: 0=Senin ... 6=Minggu
+        return (new Date().getDay() + 6) % 7;
+      }
+
+      function getMealSlotByHour(hour) {
+        // 05:00-10:59 = Sarapan (0), 11:00-15:59 = Makan siang (1), 16:00-04:59 = Makan malam (2)
+        if (hour >= 5 && hour < 11) return 0;
+        if (hour >= 11 && hour < 16) return 1;
+        return 2;
+      }
+
+      function formatClock(date) {
+        const hh = String(date.getHours()).padStart(2, "0");
+        const mm = String(date.getMinutes()).padStart(2, "0");
+        return `${hh}.${mm}`;
+      }
+
+      function setView(viewName, updateHash = true) {
+        const isDb = viewName === "database";
+        document.getElementById("viewSchedule").hidden = isDb;
+        document.getElementById("viewDatabase").hidden = !isDb;
+        if (updateHash) {
+          try {
+            const targetHash = isDb ? "#database" : "";
+            if (window.location.hash !== targetHash) {
+              if (targetHash) {
+                window.location.hash = targetHash;
+              } else if (window.history && window.history.replaceState) {
+                window.history.replaceState(null, "", window.location.pathname + window.location.search);
+              }
+            }
+          } catch (err) {
+            // Ignore hash errors in restricted contexts
+          }
+        }
+        window.scrollTo({ top: 0, behavior: "auto" });
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      function saveState() {
+        try {
+          const payload = {
+            items: cloneCleanItems(state.items),
+            plan: state.plan,
+            lock: state.lock,
+            treatCount: state.treatCount
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Storage unavailable / quota exceeded
+        }
+      }
+
+      function loadState() {
+        let parsed = null;
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) parsed = JSON.parse(raw);
+        } catch (err) {
+          parsed = null;
+        }
+
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          const items = parsed.items.map(normalizeItem).filter(Boolean);
+          state.items = items.length ? items : cloneCleanItems(SEED_ITEMS);
+        } else {
+          state.items = cloneCleanItems(SEED_ITEMS);
+        }
+
+        const tc = parsed && Number(parsed.treatCount);
+        state.treatCount = tc === 0 || tc === 1 || tc === 2 ? tc : 1;
+
+        state.lock = makeEmptyGrid(false);
+        if (parsed && Array.isArray(parsed.lock) && parsed.lock.length === 7) {
+          for (let d = 0; d < 7; d++) {
+            for (let s = 0; s < 3; s++) {
+              state.lock[d][s] = Boolean(parsed.lock[d] && parsed.lock[d][s]);
+            }
+          }
+        }
+
+        let hasValidPlan = false;
+        state.plan = makeEmptyGrid(null);
+        if (parsed && Array.isArray(parsed.plan) && parsed.plan.length === 7) {
+          for (let d = 0; d < 7; d++) {
+            for (let s = 0; s < 3; s++) {
+              const v = parsed.plan[d] && parsed.plan[d][s];
+              if (Number.isInteger(v) && v >= 0 && v < state.items.length) {
+                state.plan[d][s] = v;
+                hasValidPlan = true;
+              } else {
+                state.plan[d][s] = null;
+                state.lock[d][s] = false;
+              }
+            }
+          }
+        }
+
+        if (!hasValidPlan) {
+          generateWeek(false);
+        }
+      }
+
+      // Scheduling Rules
+      function allowed(item, dayIdx, slotIdx) {
+        if (!item || !item.on) return false;
+        if (item.wd && dayIdx > 4) return false;
+        if (item.ev && slotIdx !== 2) return false;
+        if (item.t === "b") return slotIdx === 0;
+        if (item.t === "m") return slotIdx === 1 || slotIdx === 2;
+        if (item.t === "x") return (slotIdx === 1 || slotIdx === 2) && dayIdx >= 5;
+        return false;
+      }
+
+      function wpick(list) {
+        const valid = list.filter((x) => x.w > 0);
+        if (valid.length === 0) return null;
+        let total = 0;
+        for (let k = 0; k < valid.length; k++) total += valid[k].w;
+        let roll = Math.random() * total;
+        for (let k = 0; k < valid.length; k++) {
+          roll -= valid[k].w;
+          if (roll <= 0) return valid[k].i;
+        }
+        return valid[valid.length - 1].i;
+      }
+
+      function ratingWeight(item) {
+        const r = item && RW[item.r] ? item.r : 2;
+        return RW[r];
+      }
+
+      function computeCandidateWeight(plan, idx, d, s, skipCurrent) {
+        const item = state.items[idx];
+        let usedCount = 0;
+        for (let dd = 0; dd < 7; dd++) {
+          for (let ss = 0; ss < 3; ss++) {
+            if (skipCurrent && dd === d && ss === s) continue;
+            if (plan[dd][ss] === idx) usedCount++;
+          }
+        }
+
+        let pen = usedCount * 10;
+
+        const prevSame = d > 0 && plan[d - 1][s] === idx;
+        const nextSame = d < 6 && plan[d + 1][s] === idx;
+        if (prevSame || nextSame) {
+          pen += 15;
+        }
+
+        const targetName = item.n.trim().toLowerCase();
+        let sameDayName = false;
+        for (let os = 0; os < 3; os++) {
+          if (os === s) continue;
+          const otherIdx = plan[d][os];
+          if (otherIdx !== null && state.items[otherIdx]) {
+            if (state.items[otherIdx].n.trim().toLowerCase() === targetName) {
+              sameDayName = true;
+              break;
+            }
+          }
+        }
+        if (sameDayName) {
+          pen += 8;
+        }
+
+        return ratingWeight(item) / (1 + pen / 10);
+      }
+
+      function generateWeek(animate = true) {
+        const newPlan = makeEmptyGrid(null);
+        const usedTreats = new Set();
+        let lockedTreatSlots = 0;
+
+        // 1. Keep locked slots
+        for (let d = 0; d < 7; d++) {
+          for (let s = 0; s < 3; s++) {
+            if (state.lock[d][s]) {
+              const cur = state.plan[d][s];
+              if (cur !== null && cur >= 0 && cur < state.items.length) {
+                newPlan[d][s] = cur;
+                if (state.items[cur].t === "x") {
+                  usedTreats.add(cur);
+                  lockedTreatSlots++;
+                }
+              } else {
+                state.lock[d][s] = false;
+              }
+            }
+          }
+        }
+
+        // 2. Place treats first on weekend lunch/dinner
+        const treatNeed = Math.max(0, state.treatCount - lockedTreatSlots);
+        const weekendSlots = [
+          [5, 1],
+          [5, 2],
+          [6, 1],
+          [6, 2]
+        ].filter(([d, s]) => newPlan[d][s] === null);
+
+        // Shuffle available weekend slots
+        for (let k = weekendSlots.length - 1; k > 0; k--) {
+          const j = Math.floor(Math.random() * (k + 1));
+          const tmp = weekendSlots[k];
+          weekendSlots[k] = weekendSlots[j];
+          weekendSlots[j] = tmp;
+        }
+
+        let placedTreats = 0;
+        for (let k = 0; k < weekendSlots.length && placedTreats < treatNeed; k++) {
+          const [d, s] = weekendSlots[k];
+          const cands = [];
+          for (let i = 0; i < state.items.length; i++) {
+            const it = state.items[i];
+            if (it.t === "x" && allowed(it, d, s) && !usedTreats.has(i)) {
+              cands.push({ i, w: ratingWeight(it) });
+            }
+          }
+          const picked = wpick(cands);
+          if (picked === null) break;
+          newPlan[d][s] = picked;
+          usedTreats.add(picked);
+          placedTreats++;
+        }
+
+        // 3. Fill remaining slots with t="b" or t="m"
+        for (let d = 0; d < 7; d++) {
+          for (let s = 0; s < 3; s++) {
+            if (newPlan[d][s] !== null) continue;
+            const cands = [];
+            for (let i = 0; i < state.items.length; i++) {
+              const it = state.items[i];
+              if ((it.t === "b" || it.t === "m") && allowed(it, d, s)) {
+                cands.push({
+                  i,
+                  w: computeCandidateWeight(newPlan, i, d, s, false)
+                });
+              }
+            }
+            newPlan[d][s] = wpick(cands);
+          }
+        }
+
+        state.plan = newPlan;
+        saveState();
+        renderSchedule(animate ? "all" : null);
+      }
+
+      function rerollSlot(d, s) {
+        if (state.lock[d][s]) return;
+        const cur = state.plan[d][s];
+        const curItem = cur !== null ? state.items[cur] : null;
+        let picked = null;
+
+        if (curItem && curItem.t === "x") {
+          // Reroll among other treats with wpick (preferring treats not used elsewhere this week)
+          const usedOtherTreats = new Set();
+          for (let dd = 0; dd < 7; dd++) {
+            for (let ss = 0; ss < 3; ss++) {
+              if (dd === d && ss === s) continue;
+              const other = state.plan[dd][ss];
+              if (other !== null && state.items[other] && state.items[other].t === "x") {
+                usedOtherTreats.add(other);
+              }
+            }
+          }
+          let cands = [];
+          for (let i = 0; i < state.items.length; i++) {
+            const it = state.items[i];
+            if (it.t === "x" && allowed(it, d, s) && i !== cur && !usedOtherTreats.has(i)) {
+              cands.push({ i, w: ratingWeight(it) });
+            }
+          }
+          if (cands.length === 0) {
+            for (let i = 0; i < state.items.length; i++) {
+              const it = state.items[i];
+              if (it.t === "x" && allowed(it, d, s) && i !== cur) {
+                cands.push({ i, w: ratingWeight(it) });
+              }
+            }
+          }
+          picked = wpick(cands);
+          if (picked === null) {
+            showToast("Tidak ada menu treat alternatif lain.");
+            return;
+          }
+        } else {
+          const cands = [];
+          for (let i = 0; i < state.items.length; i++) {
+            const it = state.items[i];
+            if ((it.t === "b" || it.t === "m") && allowed(it, d, s) && i !== cur) {
+              cands.push({
+                i,
+                w: computeCandidateWeight(state.plan, i, d, s, true)
+              });
+            }
+          }
+          picked = wpick(cands);
+          if (picked === null) {
+            showToast("Tidak ada menu alternatif lain untuk slot ini.");
+            return;
+          }
+        }
+
+        state.plan[d][s] = picked;
+        saveState();
+        renderSchedule(`${d}-${s}`);
+      }
+
+      function toggleLock(d, s) {
+        if (state.plan[d][s] === null) return;
+        state.lock[d][s] = !state.lock[d][s];
+        saveState();
+        renderSchedule(null);
+      }
+
+      // Render Functions
+      function renderMeta() {
+        const activeCount = state.items.filter((it) => it.on).length;
+        document.getElementById("metaActiveCount").textContent = String(activeCount);
+        document.getElementById("treatCount").value = String(state.treatCount);
+      }
+
+      function renderSchedule(popTarget) {
+        const grid = document.getElementById("scheduleGrid");
+        const todayIdx = getTodayIndex();
+        let html = "";
+
+        for (let d = 0; d < 7; d++) {
+          const isWeekend = d >= 5;
+          const isToday = d === todayIdx;
+          const classes = ["day-card"];
+          if (isWeekend) classes.push("is-weekend");
+          if (isToday) classes.push("is-today");
+
+          html += `<article class="${classes.join(" ")}">`;
+          html += `<div class="day-head">`;
+          html += `<div class="day-title">${DAYS[d]}`;
+          if (isToday) html += ` <span class="badge badge-today">Hari ini</span>`;
+          html += `</div>`;
+          if (isWeekend) html += `<span class="badge badge-weekend">Weekend</span>`;
+          html += `</div>`;
+          html += `<div class="slots">`;
+
+          for (let s = 0; s < 3; s++) {
+            const idx = state.plan[d][s];
+            const item = idx !== null && state.items[idx] ? state.items[idx] : null;
+            const locked = Boolean(state.lock[d][s] && item);
+            const isTreat = Boolean(item && item.t === "x");
+            const rowClasses = ["slot-row"];
+            if (isTreat) rowClasses.push("is-treat");
+            if (locked) rowClasses.push("is-locked");
+            const shouldPop = popTarget === "all" || popTarget === `${d}-${s}`;
+
+            html += `<div class="${rowClasses.join(" ")}" data-slot="${d}-${s}">`;
+            html += `<div class="slot-label">${SLOT_SHORT[s]}</div>`;
+            html += `<div class="slot-main${shouldPop && !locked ? " slot-pop" : ""}">`;
+            if (item) {
+              html += `<div class="slot-name-line">`;
+              html += `<span class="slot-name">${esc(item.n)}</span>`;
+              if (isTreat) html += `<span class="badge badge-treat">treat</span>`;
+              html += `</div>`;
+              if (item.p) {
+                html += `<div class="slot-place">${esc(item.p)}</div>`;
+              }
+            } else {
+              html += `<div class="slot-empty">Tidak ada menu aktif</div>`;
+            }
+            html += `</div>`;
+
+            html += `<div class="slot-actions">`;
+            html += `<button type="button" class="icon-btn${locked ? " is-locked" : ""}" data-action="lock" data-d="${d}" data-s="${s}" ${item ? "" : "disabled"} title="${locked ? "Buka kunci" : "Kunci menu"}" aria-label="${locked ? "Buka kunci" : "Kunci"} ${DAYS[d]} ${SLOTS[s]}" aria-pressed="${locked}">${locked ? ICON_LOCK : ICON_UNLOCK}</button>`;
+            html += `<button type="button" class="icon-btn${shouldPop && !locked ? " spin-once" : ""}" data-action="reroll" data-d="${d}" data-s="${s}" ${locked ? "disabled" : ""} title="Acak ulang slot" aria-label="Acak ulang ${DAYS[d]} ${SLOTS[s]}">${ICON_REFRESH}</button>`;
+            html += `</div>`;
+            html += `</div>`;
+          }
+
+          html += `</div></article>`;
+        }
+
+        grid.innerHTML = html;
+        renderMeta();
+      }
+
+      function renderDatabase() {
+        const container = document.getElementById("dbGroups");
+        let html = "";
+
+        for (const cat of CATEGORIES) {
+          const entries = [];
+          for (let i = 0; i < state.items.length; i++) {
+            if (state.items[i].t === cat.key) {
+              entries.push({ i, item: state.items[i] });
+            }
+          }
+          const activeInCat = entries.filter((e) => e.item.on).length;
+
+          html += `<div class="db-group">`;
+          html += `<div class="db-group-head cat-${cat.key}">`;
+          html += `<div class="db-group-title">${esc(cat.label)}`;
+          if (cat.key === "x") html += ` <span class="badge badge-treat">weekend</span>`;
+          html += `</div>`;
+          html += `<span class="db-group-count">${activeInCat} aktif / ${entries.length}</span>`;
+          html += `</div>`;
+          html += `<div class="db-list">`;
+
+          if (entries.length === 0) {
+            html += `<div class="db-empty">Belum ada menu di kategori ini.</div>`;
+          } else {
+            for (const { i, item } of entries) {
+              html += `<div class="db-item${item.on ? "" : " is-off"}">`;
+              html += `<div class="check-wrap"><input type="checkbox" data-action="toggle-on" data-i="${i}" ${item.on ? "checked" : ""} aria-label="Aktifkan ${esc(item.n)}" /></div>`;
+              html += `<div class="db-info">`;
+              html += `<div class="db-name-line">`;
+              html += `<span class="db-name">${esc(item.n)}</span>`;
+              if (item.wd) html += `<span class="badge badge-rule">hari kerja</span>`;
+              if (item.ev) html += `<span class="badge badge-rule">malam</span>`;
+              html += `</div>`;
+              if (item.p) {
+                html += `<div class="db-place">${esc(item.p)}</div>`;
+              }
+              html += `</div>`;
+              html += `<div class="db-controls">`;
+              html += `<select class="rating-select" data-action="rating" data-i="${i}" data-rating="${item.r}" aria-label="Rating untuk ${esc(item.n)}">`;
+              html += `<option value="1"${item.r === 1 ? " selected" : ""}>Suka banget</option>`;
+              html += `<option value="2"${item.r === 2 ? " selected" : ""}>Biasa aja</option>`;
+              html += `<option value="3"${item.r === 3 ? " selected" : ""}>Dikurangi</option>`;
+              html += `</select>`;
+              html += `<button type="button" class="icon-btn" data-action="edit" data-i="${i}" title="Edit menu" aria-label="Edit ${esc(item.n)}">${ICON_EDIT}</button>`;
+              html += `<button type="button" class="icon-btn btn-del" data-action="delete" data-i="${i}" title="Hapus menu" aria-label="Hapus ${esc(item.n)}">${ICON_TRASH}</button>`;
+              html += `</div>`;
+              html += `</div>`;
+            }
+          }
+
+          html += `</div></div>`;
+        }
+
+        container.innerHTML = html;
+        renderMeta();
+      }
+
+      function renderAll(popTarget = null) {
+        renderSchedule(popTarget);
+        renderDatabase();
+      }
+
+      // Form Hint for Contradictory Rules
+      function updateRuleHint(catId, wdId, evId, hintId) {
+        const cat = document.getElementById(catId).value;
+        const wd = document.getElementById(wdId).checked;
+        const ev = document.getElementById(evId).checked;
+        const hintEl = document.getElementById(hintId);
+
+        if (cat === "b" && ev) {
+          hintEl.textContent = "Catatan: Sarapan hanya muncul pagi hari, jadi centang \"Hanya malam\" akan membuat menu ini tidak pernah terpilih.";
+        } else if (cat === "x" && wd) {
+          hintEl.textContent = "Catatan: Treat weekend hanya muncul Sabtu/Minggu, jadi centang \"Hanya hari kerja\" akan membuat menu ini tidak pernah terpilih.";
+        } else {
+          hintEl.textContent = "";
+        }
+      }
+
+      // Copy Schedule for WhatsApp
+      function buildScheduleText() {
+        const lines = ["*Jadwal Makan Minggu Ini — Ichamicha*"];
+        for (let d = 0; d < 7; d++) {
+          lines.push("");
+          lines.push(`*${DAYS[d]}*`);
+          for (let s = 0; s < 3; s++) {
+            const idx = state.plan[d][s];
+            const item = idx !== null && state.items[idx] ? state.items[idx] : null;
+            if (!item) {
+              lines.push(`- ${SLOTS[s]}: (kosong)`);
+            } else {
+              const place = item.p ? ` — ${item.p}` : "";
+              const treat = item.t === "x" ? " [treat]" : "";
+              lines.push(`- ${SLOTS[s]}: ${item.n}${place}${treat}`);
+            }
+          }
+        }
+        return lines.join("\n");
+      }
+
+      async function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          } catch (err) {
+            // Fallback below
+          }
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg);
+        } else {
+          showToast("Gagal menyalin otomatis. Salin manual dari browser.");
+        }
+      }
+
+      // Modals
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+        if (id === "tonightModal" && tonightTimer) {
+          clearTimeout(tonightTimer);
+          tonightTimer = null;
+        }
+      }
+
+      // Delete Item Flow
+      function askDelete(idx) {
+        const item = state.items[idx];
+        if (!item) return;
+        pendingDeleteIdx = idx;
+        document.getElementById("confirmText").innerHTML =
+          `Yakin ingin menghapus <strong>${esc(item.n)}</strong>${item.p ? ` (${esc(item.p)})` : ""} dari database?`;
+        openModal("confirmModal");
+      }
+
+      function performDelete() {
+        if (pendingDeleteIdx === null) return;
+        const idx = pendingDeleteIdx;
+        const removed = state.items[idx];
+        pendingDeleteIdx = null;
+        state.items.splice(idx, 1);
+
+        // Update indices in plan
+        for (let d = 0; d < 7; d++) {
+          for (let s = 0; s < 3; s++) {
+            if (state.plan[d][s] === idx) {
+              state.plan[d][s] = null;
+              state.lock[d][s] = false;
+            } else if (state.plan[d][s] !== null && state.plan[d][s] > idx) {
+              state.plan[d][s] -= 1;
+            }
+          }
+        }
+
+        saveState();
+        closeModal("confirmModal");
+        renderAll(null);
+        if (removed) showToast(`"${removed.n}" dihapus.`);
+      }
+
+      // Edit Item Flow
+      function openEdit(idx) {
+        const item = state.items[idx];
+        if (!item) return;
+        document.getElementById("editIndex").value = String(idx);
+        document.getElementById("editName").value = item.n;
+        document.getElementById("editPlace").value = item.p || "";
+        document.getElementById("editCat").value = item.t;
+        document.getElementById("editRating").value = String(item.r);
+        document.getElementById("editWd").checked = Boolean(item.wd);
+        document.getElementById("editEv").checked = Boolean(item.ev);
+        updateRuleHint("editCat", "editWd", "editEv", "editHint");
+        openModal("editModal");
+        setTimeout(() => document.getElementById("editName").focus(), 40);
+      }
+
+      function saveEdit(e) {
+        e.preventDefault();
+        const idx = Number(document.getElementById("editIndex").value);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= state.items.length) return;
+        const name = document.getElementById("editName").value.trim();
+        if (!name) return;
+
+        const updated = {
+          n: name,
+          p: document.getElementById("editPlace").value.trim(),
+          t: document.getElementById("editCat").value,
+          r: Number(document.getElementById("editRating").value) || 2,
+          wd: document.getElementById("editWd").checked,
+          ev: document.getElementById("editEv").checked,
+          on: state.items[idx].on
+        };
+        state.items[idx] = updated;
+
+        // Clear any slot holding this item if new rules forbid it
+        let cleared = 0;
+        for (let d = 0; d < 7; d++) {
+          for (let s = 0; s < 3; s++) {
+            if (state.plan[d][s] === idx && !allowed(updated, d, s)) {
+              state.plan[d][s] = null;
+              state.lock[d][s] = false;
+              cleared++;
+            }
+          }
+        }
+
+        saveState();
+        closeModal("editModal");
+        renderAll(null);
+        showToast(
+          cleared > 0
+            ? `Menu diperbarui (${cleared} slot dikosongkan karena aturan berubah).`
+            : "Perubahan menu disimpan."
+        );
+      }
+
+      // Roulette Sekarang (deteksi otomatis sarapan / makan siang / makan malam dari jam perangkat)
+      function startNowRoulette() {
+        const now = new Date();
+        const todayIdx = (now.getDay() + 6) % 7;
+        const currentSlot = getMealSlotByHour(now.getHours());
+        const slotLabel = SLOTS[currentSlot];
+        const stage = document.getElementById("rouletteStage");
+        const kicker = document.getElementById("rouletteKicker");
+        const nameEl = document.getElementById("rouletteName");
+        const placeEl = document.getElementById("roulettePlace");
+        const badgesEl = document.getElementById("rouletteBadges");
+        const subnoteEl = document.getElementById("rouletteSubnote");
+        const spinBtn = document.getElementById("btnSpinAgain");
+        const applyBtn = document.getElementById("btnApplyTonight");
+
+        kicker.textContent = `${slotLabel} · ${DAYS[todayIdx]} · ${formatClock(now)}`;
+        subnoteEl.textContent = "Terdeteksi otomatis dari jam perangkat";
+
+        const candidates = [];
+        for (let i = 0; i < state.items.length; i++) {
+          const it = state.items[i];
+          if (allowed(it, todayIdx, currentSlot)) {
+            candidates.push({ i, w: ratingWeight(it) });
+          }
+        }
+
+        tonightResultDay = todayIdx;
+        tonightResultSlot = currentSlot;
+        openModal("tonightModal");
+
+        if (candidates.length === 0) {
+          stage.className = "roulette-stage";
+          nameEl.textContent = "Tidak ada menu aktif";
+          placeEl.textContent = `Aktifkan menu ${slotLabel.toLowerCase()} untuk hari ${DAYS[todayIdx]}.`;
+          badgesEl.innerHTML = "";
+          tonightResultIdx = null;
+          applyBtn.disabled = true;
+          return;
+        }
+
+        const winnerIdx = wpick(candidates);
+        tonightResultIdx = null;
+        applyBtn.disabled = true;
+        spinBtn.disabled = true;
+        stage.className = "roulette-stage is-spinning";
+        badgesEl.innerHTML = "";
+
+        if (tonightTimer) clearTimeout(tonightTimer);
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const finish = () => {
+          const winner = state.items[winnerIdx];
+          tonightResultIdx = winnerIdx;
+          stage.className = "roulette-stage is-winner" + (winner.t === "x" ? " is-treat" : "");
+          nameEl.textContent = winner.n;
+          placeEl.textContent = winner.p || "";
+          let bHtml = "";
+          if (winner.t === "x") bHtml += `<span class="badge badge-treat">treat</span>`;
+          if (winner.ev) bHtml += `<span class="badge badge-rule">malam</span>`;
+          if (winner.wd) bHtml += `<span class="badge badge-rule">hari kerja</span>`;
+          if (winner.r === 1) bHtml += `<span class="badge badge-today">Favorit</span>`;
+          badgesEl.innerHTML = bHtml;
+          spinBtn.disabled = false;
+          applyBtn.disabled = false;
+        };
+
+        if (reduceMotion) {
+          finish();
+          return;
+        }
+
+        const totalSteps = 16;
+        let step = 0;
+        const tick = () => {
+          if (step >= totalSteps) {
+            finish();
+            return;
+          }
+          const randEntry = candidates[Math.floor(Math.random() * candidates.length)];
+          const it = state.items[randEntry.i];
+          nameEl.textContent = it.n;
+          placeEl.textContent = it.p || "";
+          step++;
+          const delay = 45 + Math.pow(step / totalSteps, 2.2) * 165;
+          tonightTimer = setTimeout(tick, delay);
+        };
+        tick();
+      }
+
+      // Event Bindings
+      document.getElementById("btnGenerate").addEventListener("click", () => {
+        generateWeek(true);
+        showToast("Jadwal minggu ini diacak ulang!");
+      });
+
+      document.getElementById("treatCount").addEventListener("change", (e) => {
+        const val = Number(e.target.value);
+        state.treatCount = val === 0 || val === 1 || val === 2 ? val : 1;
+        saveState();
+      });
+
+      document.getElementById("btnTonight").addEventListener("click", startNowRoulette);
+      document.getElementById("btnSpinAgain").addEventListener("click", startNowRoulette);
+
+      document.getElementById("btnApplyTonight").addEventListener("click", () => {
+        if (tonightResultIdx === null) return;
+        state.plan[tonightResultDay][tonightResultSlot] = tonightResultIdx;
+        state.lock[tonightResultDay][tonightResultSlot] = true;
+        saveState();
+        renderSchedule(`${tonightResultDay}-${tonightResultSlot}`);
+        closeModal("tonightModal");
+        showToast(`Dipasang & dikunci di ${SLOTS[tonightResultSlot].toLowerCase()} ${DAYS[tonightResultDay]}.`);
+      });
+
+      document.getElementById("btnCopy").addEventListener("click", () => {
+        copyText(buildScheduleText(), "Jadwal disalin ke clipboard!");
+      });
+
+      document.getElementById("btnOpenDb").addEventListener("click", () => {
+        setView("database");
+      });
+
+      document.getElementById("btnBackSchedule").addEventListener("click", () => {
+        setView("schedule");
+      });
+
+      document.getElementById("btnJumpAdd").addEventListener("click", () => {
+        const form = document.getElementById("addForm");
+        const input = document.getElementById("addName");
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => {
+          input.focus({ preventScroll: true });
+        }, 360);
+      });
+
+      window.addEventListener("hashchange", () => {
+        const isDb = window.location.hash === "#database";
+        setView(isDb ? "database" : "schedule", false);
+      });
+
+      // Schedule delegated clicks
+      document.getElementById("scheduleGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn || btn.disabled) return;
+        const d = Number(btn.dataset.d);
+        const s = Number(btn.dataset.s);
+        if (btn.dataset.action === "lock") toggleLock(d, s);
+        if (btn.dataset.action === "reroll") rerollSlot(d, s);
+      });
+
+      // Database delegated events
+      const dbGroups = document.getElementById("dbGroups");
+      dbGroups.addEventListener("change", (e) => {
+        const el = e.target;
+        const i = Number(el.dataset.i);
+        if (!Number.isInteger(i) || i < 0 || i >= state.items.length) return;
+
+        if (el.dataset.action === "toggle-on") {
+          state.items[i].on = el.checked;
+          saveState();
+          renderDatabase();
+        } else if (el.dataset.action === "rating") {
+          const r = Number(el.value);
+          state.items[i].r = r === 1 || r === 2 || r === 3 ? r : 2;
+          el.dataset.rating = String(state.items[i].r);
+          saveState();
+        }
+      });
+
+      dbGroups.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const i = Number(btn.dataset.i);
+        if (btn.dataset.action === "edit") openEdit(i);
+        if (btn.dataset.action === "delete") askDelete(i);
+      });
+
+      // Add Form
+      ["addCat", "addWd", "addEv"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          updateRuleHint("addCat", "addWd", "addEv", "addHint");
+        });
+      });
+
+      document.getElementById("addForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById("addName");
+        const placeInput = document.getElementById("addPlace");
+        const catSel = document.getElementById("addCat");
+        const ratingSel = document.getElementById("addRating");
+        const wdCheck = document.getElementById("addWd");
+        const evCheck = document.getElementById("addEv");
+
+        const name = nameInput.value.trim();
+        if (!name) return;
+
+        const newItem = {
+          n: name,
+          p: placeInput.value.trim(),
+          t: catSel.value,
+          r: Number(ratingSel.value) || 2,
+          wd: wdCheck.checked,
+          ev: evCheck.checked,
+          on: true
+        };
+
+        state.items.push(newItem);
+        saveState();
+        renderDatabase();
+
+        nameInput.value = "";
+        placeInput.value = "";
+        ratingSel.value = "2";
+        wdCheck.checked = false;
+        evCheck.checked = false;
+        document.getElementById("addHint").textContent = "";
+        showToast(`"${newItem.n}" ditambahkan! Siap diacak.`);
+        nameInput.focus();
+      });
+
+      // Edit Form
+      ["editCat", "editWd", "editEv"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          updateRuleHint("editCat", "editWd", "editEv", "editHint");
+        });
+      });
+      document.getElementById("editForm").addEventListener("submit", saveEdit);
+
+      // Delete confirm
+      document.getElementById("btnConfirmDelete").addEventListener("click", performDelete);
+
+      // Close modals on button or backdrop click or Escape
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeModal(backdrop.id);
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModal(m.id));
+        }
+      });
+
+      // Backup JSON
+      const backupText = document.getElementById("backupText");
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        backupText.value = JSON.stringify(cloneCleanItems(state.items), null, 2);
+        backupText.focus();
+        showToast("JSON database ditampilkan.");
+      });
+
+      document.getElementById("btnCopyJson").addEventListener("click", () => {
+        const content = backupText.value.trim() || JSON.stringify(cloneCleanItems(state.items), null, 2);
+        backupText.value = content;
+        copyText(content, "JSON disalin ke clipboard!");
+      });
+
+      document.getElementById("btnImportJson").addEventListener("click", () => {
+        const raw = backupText.value.trim();
+        if (!raw) {
+          alert("Tempel data JSON terlebih dahulu sebelum memuat.");
+          return;
+        }
+        let data;
+        try {
+          data = JSON.parse(raw);
+        } catch (err) {
+          alert("Format JSON tidak valid. Periksa kembali tanda kurung, koma, atau kutip.");
+          return;
+        }
+        if (!Array.isArray(data) || data.length === 0) {
+          alert("JSON harus berupa array berisi minimal satu item makanan.");
+          return;
+        }
+        const normalized = data.map(normalizeItem).filter(Boolean);
+        if (normalized.length === 0) {
+          alert("Tidak ada item makanan valid ditemukan. Setiap item wajib memiliki field \"n\" (nama).");
+          return;
+        }
+
+        state.items = normalized;
+        state.plan = makeEmptyGrid(null);
+        state.lock = makeEmptyGrid(false);
+        generateWeek(true);
+        renderDatabase();
+        showToast(`Berhasil memuat ${normalized.length} menu dari JSON.`);
+      });
+
+      // Init
+      loadState();
+      renderAll(null);
+      setView(window.location.hash === "#database" ? "database" : "schedule", false);
+    })();
+
+    // Sapaan hero berdasarkan jam perangkat (mandiri)
+    (function updateHeroGreeting() {
+      const el = document.getElementById("greetingLead");
+      if (!el) return;
+      const h = new Date().getHours();
+      const part = h >= 5 && h < 11 ? "pagi" : h >= 11 && h < 16 ? "siang" : "malam";
+      el.textContent = "Selamat " + part + ",";
+    })();
+  </script>
+</body>
+</html>
