@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikon menu - pratinjau dan sumber</title>
+<style>
+/* ===== BEGIN CSS (salin ke <style> index.html) ===== */
+.thumb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--accent-soft,#fde7dc)}
+.thumb .food-ic{width:26px;height:26px;color:var(--accent,#dd5224)}
+.slot-row:nth-child(1) .thumb{background:#fdebc8}
+.slot-row:nth-child(2) .thumb{background:#e3f1da}
+.slot-row:nth-child(3) .thumb{background:#e9ddf8}
+.thumb.thumb-lg{width:72px;height:72px}
+.thumb.thumb-lg .food-ic{width:42px;height:42px}
+@media (prefers-color-scheme:dark){
+  .slot-row .thumb{background:rgba(255,255,255,.08)!important}
+}
+/* ===== END CSS ===== */
+body{margin:0;padding:24px;font-family:system-ui,sans-serif;background:#faf5ee;color:#2b2118;--accent:#dd5224;--accent-soft:#fde7dc}
+@media (prefers-color-scheme:dark){body{background:#17120e;color:#f5ece2;--accent:#ff7d4f;--accent-soft:#3d231a}}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:26px 0 10px;opacity:.7;font-weight:500}
+.hd{display:flex;align-items:center;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px;text-align:center;font-size:12px}
+.grid .thumb{margin:0 auto 6px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.it{display:flex;align-items:center;gap:10px;font-size:14px}
+.it small{display:block;opacity:.6;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- ===== BEGIN SPRITE (salin tepat setelah <body> di index.html) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-bubur" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32h44c0 12-9 21-22 21S10 44 10 32z"/><path d="M17 32c0-7 6-11 15-11s15 4 15 11"/><circle cx="27" cy="27" r="1.2" fill="currentColor"/><circle cx="35" cy="25" r="1.2" fill="currentColor"/><circle cx="40" cy="29" r="1.2" fill="currentColor"/></g></symbol>
+<symbol id="ic-mie" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M17 34q4.5-9 9 0t9 0t9 0M21 27q4-8 8 0t8 0"/><path d="M45 8L35 26M51 11L41 27"/></g></symbol>
+<symbol id="ic-soto" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M24 25q-3-4 0-8M32 25q-3-4 0-8M40 25q-3-4 0-8"/><path d="M25 34a6 5 0 0 1 12 0"/></g></symbol>
+<symbol id="ic-sate" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-35 32 32)"><path d="M6 26h52M6 40h52"/><rect x="15" y="21" width="8" height="10" rx="3.5"/><rect x="26" y="21" width="8" height="10" rx="3.5"/><rect x="37" y="21" width="8" height="10" rx="3.5"/><rect x="15" y="35" width="8" height="10" rx="3.5"/><rect x="26" y="35" width="8" height="10" rx="3.5"/><rect x="37" y="35" width="8" height="10" rx="3.5"/></g></symbol>
+<symbol id="ic-nasi" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="44" rx="24" ry="9"/><path d="M12 42c0-9 7-14 12-14s12 5 12 14"/><ellipse cx="43" cy="37" rx="8" ry="5.5" transform="rotate(-25 43 37)"/><path d="M49 33l7-4"/><circle cx="57.5" cy="28" r="1.8"/></g></symbol>
+<symbol id="ic-telur" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 46c0-12 4-21 11-21s11 9 11 21"/><path d="M17 46h30l-3 9H20z"/><circle cx="32" cy="35" r="4.5"/></g></symbol>
+<symbol id="ic-uduk" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12c9 5 15 17 16 31H16c1-14 7-26 16-31z"/><path d="M9 50h46"/><circle cx="28" cy="34" r="1.2" fill="currentColor"/><circle cx="36" cy="31" r="1.2" fill="currentColor"/><circle cx="32" cy="39" r="1.2" fill="currentColor"/></g></symbol>
+<symbol id="ic-nasgor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48h48"/><path d="M13 48c0-11 8-18 19-18s19 7 19 18"/><circle cx="39" cy="22" r="6"/><circle cx="39" cy="22" r="2.2"/></g></symbol>
+<symbol id="ic-sambal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33h42l-4 15c-1 3-4 5-8 5H23c-4 0-7-2-8-5z"/><path d="M46 10L31 31"/><circle cx="47.2" cy="8.6" r="2.6"/></g></symbol>
+<symbol id="ic-pedas" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8c2 9 11 13 11 26a11 11 0 0 1-22 0c0-7 3-10 7-14 0 5 2 7 4 7 0-7-2-11 0-19z"/></g></symbol>
+<symbol id="ic-pasta" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="29" cy="44" rx="22" ry="9"/><path d="M15 42c0-9 6-14 14-14s14 5 14 14"/><path d="M19 38q10-7 20 0M21 42q8-5 16 0"/><path d="M49 8v10q0 4 4.5 4t4.5-4V8M53.5 8v14M53.5 22v31"/></g></symbol>
+<symbol id="ic-udon" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M17 34q4-8 8 0t8 0t8 0t8 0" stroke-width="3.4"/><circle cx="43" cy="24" r="4.5"/><path d="M41 24a2 2 0 1 1 3 1.6"/><path d="M24 24l2-5M31 23l1-5"/></g></symbol>
+<symbol id="ic-kebab" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-35 32 34)"><rect x="12" y="26" width="38" height="16" rx="8"/><path d="M25 26v16M37 26v16"/></g><path d="M46 12q3-3 7-1M42 17q5-1 7 3"/></g></symbol>
+<symbol id="ic-box" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="26" width="44" height="26" rx="5"/><path d="M10 37h44M32 37v15M23 26v-5h18v5"/></g></symbol>
+<symbol id="ic-default" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="10"/></g></symbol>
+</svg>
+<!-- ===== END SPRITE ===== -->
+
+<div class="hd">
+  <img src="logo-roulette-pastel.svg" width="56" height="56" alt="">
+  <div><h1>Pratinjau ikon menu</h1><div style="opacity:.65;font-size:13px">Logo pastel, 14 ikon garis satu warna, dan pemetaan otomatis dari nama menu.</div></div>
+</div>
+
+<h2>14 jenis ikon + ikon default</h2>
+<div class="grid" id="iconGrid"></div>
+
+<h2>Pemetaan otomatis dari daftar menu Anda</h2>
+<div class="list" id="menuList"></div>
+
+<script>
+/* ===== BEGIN JS (salin ke <script> index.html, di dekat helper render) ===== */
+const ICON_RULES = [
+  [/mercon/, "pedas"],
+  [/udon/, "udon"],
+  [/pasta|spaghetti/, "pasta"],
+  [/kebab/, "kebab"],
+  [/catering|katering|\bbox\b/, "box"],
+  [/telur/, "telur"],
+  [/sate|satay/, "sate"],
+  [/bubur/, "bubur"],
+  [/nasgor|nasi goreng/, "nasgor"],
+  [/uduk|lontong/, "uduk"],
+  [/cobek|sambel|sambal|sayur|asem/, "sambal"],
+  [/mie|\bmi\b|bakmi|bakso|pangsit|ramen/, "mie"],
+  [/soto|roscik|rawon|\bsop\b|soup/, "soto"],
+  [/bebek|ayam|lele|pecel|nasi|bakar|geprek/, "nasi"]
+];
+function foodIconId(name) {
+  const n = String(name || "").toLowerCase();
+  for (const [re, id] of ICON_RULES) if (re.test(n)) return id;
+  return "default";
+}
+function foodIconHTML(name, extraClass) {
+  return '<span class="thumb' + (extraClass ? " " + extraClass : "") + '"><svg class="food-ic" aria-hidden="true"><use href="#ic-' + foodIconId(name) + '"/></svg></span>';
+}
+/* ===== END JS ===== */
+
+const LABELS = {bubur:"Bubur",mie:"Mie / bakmi",soto:"Soto",sate:"Sate",nasi:"Nasi + lauk",telur:"Telur",uduk:"Nasi uduk / lontong",nasgor:"Nasi goreng",sambal:"Sayur / sambal",pedas:"Pedas / jeroan",pasta:"Pasta",udon:"Udon",kebab:"Kebab / snack",box:"Catering box",default:"Default"};
+document.getElementById("iconGrid").innerHTML = Object.keys(LABELS).map(k =>
+  '<div><span class="thumb thumb-lg"><svg class="food-ic" aria-hidden="true"><use href="#ic-' + k + '"/></svg></span>' + LABELS[k] + '</div>').join("");
+const MENUS = [["Bubur ayam","depan Bassura"],["Indomie","warkop"],["Telur setengah matang","warkop"],["Bubur kacang ijo","warkop"],["Nasi uduk / lontong sayur","belakang Pakuwon"],["Roscik",""],["Soto Mie","Bang Komar, Tebet"],["Soto Betawi","Bang Komar, Tebet"],["Sate Padang","Ajo Rustam, Pisangan"],["Ayam Tempong","Tower C, Bassura"],["Soto Daging","Seger Poniyem"],["Nasi Bebek","Sinjay, Bea Cukai"],["Nasi Bebek","Mak Isa, Klender"],["Bakmi Pangsit / Bakso","Sewu Mangkok, Klender"],["Bakmi / Bakso","Bakmi BBT"],["Paru Cobek","Just Eat, Bassura"],["Pecel ayam / lele","Rantau, Bassura"],["Sayur Asem","Warung Persahabatan"],["Warung Sambel Atom","Tebet"],["Bubur / Nasi Goreng Cirebon","Rawamangun"],["Masak Indomie sendiri","di rumah"],["Kebab Monster + snack lain",""],["Catering Ayu",""],["Nasgor Gila","Lapangan Ros"],["Paru Mercon","Lima Suap, Tebet"],["Skypasta","Tebet"],["Marugame Udon",""]];
+document.getElementById("menuList").innerHTML = MENUS.map(m =>
+  '<div class="it">' + foodIconHTML(m[0]) + '<div>' + m[0] + '<small>' + (m[1] ? m[1] + " · " : "") + LABELS[foodIconId(m[0])] + '</small></div></div>').join("");
+</script>
+</body>
+</html>

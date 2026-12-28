@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#e9e9ec" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#16131b" media="(prefers-color-scheme: dark)" />
   <title>Micha Food Roulette</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23cf461a'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23f7f4f9'/%3E%3Cpath d='M32 35 L32 17 A18 18 0 0 1 50 35 Z' fill='%23ffb597'/%3E%3Cpath d='M32 35 L50 35 A18 18 0 0 1 32 53 Z' fill='%23e0527a'/%3E%3Cpath d='M32 35 L32 53 A18 18 0 0 1 14 35 Z' fill='%23cdb4f0'/%3E%3Cpath d='M32 35 L14 35 A18 18 0 0 1 32 17 Z' fill='%23f9d8a7'/%3E%3Ccircle cx='32' cy='35' r='5' fill='%232b2b2e'/%3E%3Ccircle cx='32' cy='35' r='2' fill='%23ffffff'/%3E%3Cpath d='M32 20 L27 9 H37 Z' fill='%232b2b2e'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23cf461a'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23f7f4f9'/%3E%3Cpath d='M32 35 L32 17 A18 18 0 0 1 50 35 Z' fill='%23ffb597'/%3E%3Cpath d='M32 35 L50 35 A18 18 0 0 1 32 53 Z' fill='%23e0527a'/%3E%3Cpath d='M32 35 L32 53 A18 18 0 0 1 14 35 Z' fill='%23cdb4f0'/%3E%3Cpath d='M32 35 L14 35 A18 18 0 0 1 32 17 Z' fill='%23f9d8a7'/%3E%3Ccircle cx='32' cy='35' r='5' fill='%232b2b2e'/%3E%3Ccircle cx='32' cy='35' r='2' fill='%23ffffff'/%3E%3Cpath d='M32 20 L27 9 H37 Z' fill='%232b2b2e'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='Logo Jadwal Makan: roda roulette di atas piring'%3E%3Ctitle%3EJadwal Makan%3C/title%3E%3Ccircle cx='32' cy='35' r='26' fill='%23F7B79B'/%3E%3Ccircle cx='32' cy='35' r='19' fill='%23FFF6EE'/%3E%3Cpath d='M32 16v38M13 35h38M18.6 21.6l26.8 26.8M45.4 21.6L18.6 48.4' stroke='%23F7B79B' stroke-width='2' fill='none'/%3E%3Ccircle cx='32' cy='35' r='6.5' fill='%23F4977A'/%3E%3Ccircle cx='32' cy='35' r='2.6' fill='%23FFF6EE'/%3E%3Cpath d='M32 5l5 8H27z' fill='%23B9A3E3'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' role='img' aria-label='Logo Jadwal Makan: roda roulette di atas piring'%3E%3Ctitle%3EJadwal Makan%3C/title%3E%3Ccircle cx='32' cy='35' r='26' fill='%23F7B79B'/%3E%3Ccircle cx='32' cy='35' r='19' fill='%23FFF6EE'/%3E%3Cpath d='M32 16v38M13 35h38M18.6 21.6l26.8 26.8M45.4 21.6L18.6 48.4' stroke='%23F7B79B' stroke-width='2' fill='none'/%3E%3Ccircle cx='32' cy='35' r='6.5' fill='%23F4977A'/%3E%3Ccircle cx='32' cy='35' r='2.6' fill='%23FFF6EE'/%3E%3Cpath d='M32 5l5 8H27z' fill='%23B9A3E3'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -220,23 +220,16 @@
     .brand-mark {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 28% 24%, #ffb597 0%, #f26a3d 52%, #e0527a 100%);
-      color: rgba(255, 255, 255, 0.9);
       display: grid;
       place-items: center;
-      box-shadow: var(--orb-shadow);
       flex-shrink: 0;
-      position: relative;
+      filter: drop-shadow(0 8px 18px rgba(185, 163, 227, 0.35));
     }
 
-    .brand-mark::after {
-      content: "";
-      position: absolute;
-      inset: 1px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.42);
-      pointer-events: none;
+    .brand-mark svg {
+      width: 48px;
+      height: 48px;
+      display: block;
     }
 
     .hero h1 {
@@ -680,44 +673,55 @@
       background: var(--bg-subtle);
     }
 
-    /* Abstract pastel thumbnails per meal slot */
-    .slot-row::before {
-      content: "";
+/* ===== BEGIN CSS (salin ke <style> index.html) ===== */
+.thumb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;background:var(--accent-soft,#fde7dc)}
+.thumb .food-ic{width:26px;height:26px;color:var(--accent,#dd5224)}
+.slot-row:nth-child(1) .thumb{background:#fdebc8}
+.slot-row:nth-child(2) .thumb{background:#e3f1da}
+.slot-row:nth-child(3) .thumb{background:#e9ddf8}
+.thumb.thumb-lg{width:72px;height:72px}
+.thumb.thumb-lg .food-ic{width:42px;height:42px}
+@media (prefers-color-scheme:dark){
+  .slot-row .thumb{background:rgba(255,255,255,.08)!important}
+}
+/* ===== END CSS ===== */
+
+    .slot-row .thumb {
       grid-area: thumb;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.65), 0 4px 12px rgba(120, 90, 140, 0.12);
-      filter: saturate(1.06);
     }
 
-    .slot-row:nth-child(1)::before {
-      background:
-        radial-gradient(circle at 30% 28%, #fff1a8 0%, transparent 56%),
-        radial-gradient(circle at 75% 78%, #f6a27e 0%, transparent 62%),
-        linear-gradient(145deg, #ffe29f 0%, #ffb597 100%);
+    .slot-row:not(:has(.thumb)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "label actions"
+        "main  actions";
     }
 
-    .slot-row:nth-child(2)::before {
-      background:
-        radial-gradient(circle at 28% 30%, #c6ebd2 0%, transparent 58%),
-        radial-gradient(circle at 76% 74%, #f7a26f 0%, transparent 60%),
-        linear-gradient(145deg, #b8e3c5 0%, #f9c89b 100%);
-    }
-
-    .slot-row:nth-child(3)::before {
-      background:
-        radial-gradient(circle at 26% 28%, #a9ccf8 0%, transparent 58%),
-        radial-gradient(circle at 78% 72%, #f1a7c4 0%, transparent 60%),
-        linear-gradient(145deg, #c3b6f2 0%, #f2b1c9 100%);
-    }
-
-    .slot-row.is-treat::before {
+    .slot-row.is-treat .thumb {
       box-shadow:
         0 0 0 2.5px rgba(242, 190, 96, 0.92),
-        0 0 0 5px rgba(255, 224, 160, 0.45),
-        inset 0 1px 4px rgba(255, 255, 255, 0.72);
+        0 0 0 5px rgba(255, 224, 160, 0.45);
+    }
+
+    .db-item .thumb {
+      width: 38px;
+      height: 38px;
+    }
+
+    .db-item .thumb .food-ic {
+      width: 22px;
+      height: 22px;
+    }
+
+    .roulette-icon {
+      display: flex;
+      justify-content: center;
+      min-height: 72px;
+      margin-bottom: 4px;
+    }
+
+    .roulette-icon .thumb {
+      box-shadow: 0 8px 24px rgba(120, 90, 140, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
     }
 
     .slot-label {
@@ -955,8 +959,8 @@
 
     .db-item {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 10px 14px;
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
+      gap: 10px 12px;
       align-items: center;
       padding: 13px 20px;
       border-bottom: 1px solid var(--divider);
@@ -1450,6 +1454,26 @@
       transform: scale(0.97);
     }
 
+    @keyframes rouletteTick {
+      from { opacity: 0.35; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .roulette-name.tick {
+      animation: rouletteTick 70ms ease-out;
+    }
+
+    @keyframes winnerLand {
+      0% { transform: scale(0.96); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    .roulette-stage.is-winner .roulette-name,
+    .roulette-stage.is-winner .roulette-icon .thumb {
+      animation: winnerLand 350ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .roulette-place {
       font-size: 0.88rem;
       color: var(--text-muted);
@@ -1597,13 +1621,13 @@
       }
 
       .db-item {
-        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-columns: auto auto minmax(0, 1fr);
         align-items: start;
         padding: 13px 16px;
       }
 
       .db-controls {
-        grid-column: 2;
+        grid-column: 2 / -1;
         justify-content: flex-start;
         flex-wrap: wrap;
         margin-top: 4px;
@@ -1644,16 +1668,38 @@
   </style>
 </head>
 <body>
+<!-- ===== BEGIN SPRITE (salin tepat setelah <body> di index.html) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-bubur" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 32h44c0 12-9 21-22 21S10 44 10 32z"/><path d="M17 32c0-7 6-11 15-11s15 4 15 11"/><circle cx="27" cy="27" r="1.2" fill="currentColor"/><circle cx="35" cy="25" r="1.2" fill="currentColor"/><circle cx="40" cy="29" r="1.2" fill="currentColor"/></g></symbol>
+<symbol id="ic-mie" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M17 34q4.5-9 9 0t9 0t9 0M21 27q4-8 8 0t8 0"/><path d="M45 8L35 26M51 11L41 27"/></g></symbol>
+<symbol id="ic-soto" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M24 25q-3-4 0-8M32 25q-3-4 0-8M40 25q-3-4 0-8"/><path d="M25 34a6 5 0 0 1 12 0"/></g></symbol>
+<symbol id="ic-sate" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-35 32 32)"><path d="M6 26h52M6 40h52"/><rect x="15" y="21" width="8" height="10" rx="3.5"/><rect x="26" y="21" width="8" height="10" rx="3.5"/><rect x="37" y="21" width="8" height="10" rx="3.5"/><rect x="15" y="35" width="8" height="10" rx="3.5"/><rect x="26" y="35" width="8" height="10" rx="3.5"/><rect x="37" y="35" width="8" height="10" rx="3.5"/></g></symbol>
+<symbol id="ic-nasi" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="44" rx="24" ry="9"/><path d="M12 42c0-9 7-14 12-14s12 5 12 14"/><ellipse cx="43" cy="37" rx="8" ry="5.5" transform="rotate(-25 43 37)"/><path d="M49 33l7-4"/><circle cx="57.5" cy="28" r="1.8"/></g></symbol>
+<symbol id="ic-telur" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 46c0-12 4-21 11-21s11 9 11 21"/><path d="M17 46h30l-3 9H20z"/><circle cx="32" cy="35" r="4.5"/></g></symbol>
+<symbol id="ic-uduk" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12c9 5 15 17 16 31H16c1-14 7-26 16-31z"/><path d="M9 50h46"/><circle cx="28" cy="34" r="1.2" fill="currentColor"/><circle cx="36" cy="31" r="1.2" fill="currentColor"/><circle cx="32" cy="39" r="1.2" fill="currentColor"/></g></symbol>
+<symbol id="ic-nasgor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 48h48"/><path d="M13 48c0-11 8-18 19-18s19 7 19 18"/><circle cx="39" cy="22" r="6"/><circle cx="39" cy="22" r="2.2"/></g></symbol>
+<symbol id="ic-sambal" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 33h42l-4 15c-1 3-4 5-8 5H23c-4 0-7-2-8-5z"/><path d="M46 10L31 31"/><circle cx="47.2" cy="8.6" r="2.6"/></g></symbol>
+<symbol id="ic-pedas" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8c2 9 11 13 11 26a11 11 0 0 1-22 0c0-7 3-10 7-14 0 5 2 7 4 7 0-7-2-11 0-19z"/></g></symbol>
+<symbol id="ic-pasta" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="29" cy="44" rx="22" ry="9"/><path d="M15 42c0-9 6-14 14-14s14 5 14 14"/><path d="M19 38q10-7 20 0M21 42q8-5 16 0"/><path d="M49 8v10q0 4 4.5 4t4.5-4V8M53.5 8v14M53.5 22v31"/></g></symbol>
+<symbol id="ic-udon" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34h44c0 11-9 19-22 19S10 45 10 34z"/><path d="M17 34q4-8 8 0t8 0t8 0t8 0" stroke-width="3.4"/><circle cx="43" cy="24" r="4.5"/><path d="M41 24a2 2 0 1 1 3 1.6"/><path d="M24 24l2-5M31 23l1-5"/></g></symbol>
+<symbol id="ic-kebab" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-35 32 34)"><rect x="12" y="26" width="38" height="16" rx="8"/><path d="M25 26v16M37 26v16"/></g><path d="M46 12q3-3 7-1M42 17q5-1 7 3"/></g></symbol>
+<symbol id="ic-box" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="26" width="44" height="26" rx="5"/><path d="M10 37h44M32 37v15M23 26v-5h18v5"/></g></symbol>
+<symbol id="ic-default" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="10"/></g></symbol>
+</svg>
+<!-- ===== END SPRITE ===== -->
   <div class="container">
     <header class="hero">
       <div class="hero-top">
         <div class="brand">
           <div class="brand-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="13" r="7.5" stroke-opacity="0.88"></circle>
-              <path d="M12 5.5v15M4.5 13h15" stroke-opacity="0.5"></path>
-              <circle cx="12" cy="13" r="1.5" fill="currentColor" stroke="none"></circle>
-              <path d="M12 6.8l-1.6-3h3.2z" fill="currentColor" stroke="none"></path>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo Jadwal Makan: roda roulette di atas piring">
+              <title>Jadwal Makan</title>
+              <circle cx="32" cy="35" r="26" fill="#F7B79B"/>
+              <circle cx="32" cy="35" r="19" fill="#FFF6EE"/>
+              <path d="M32 16v38M13 35h38M18.6 21.6l26.8 26.8M45.4 21.6L18.6 48.4" stroke="#F7B79B" stroke-width="2" fill="none"/>
+              <circle cx="32" cy="35" r="6.5" fill="#F4977A"/>
+              <circle cx="32" cy="35" r="2.6" fill="#FFF6EE"/>
+              <path d="M32 5l5 8H27z" fill="#B9A3E3"/>
             </svg>
           </div>
           <div>
@@ -1848,6 +1894,7 @@
       </div>
       <div class="roulette-stage" id="rouletteStage">
         <div class="roulette-kicker" id="rouletteKicker">Waktu makan</div>
+        <div class="roulette-icon" id="rouletteIcon" aria-hidden="true"></div>
         <div class="roulette-name" id="rouletteName">Siap diputar</div>
         <div class="roulette-place" id="roulettePlace"></div>
         <div class="roulette-badges" id="rouletteBadges"></div>
@@ -2385,6 +2432,33 @@
       }
 
       // Render Functions
+      /* ===== BEGIN JS (salin ke <script> index.html, di dekat helper render) ===== */
+      const ICON_RULES = [
+        [/mercon/, "pedas"],
+        [/udon/, "udon"],
+        [/pasta|spaghetti/, "pasta"],
+        [/kebab/, "kebab"],
+        [/catering|katering|\bbox\b/, "box"],
+        [/telur/, "telur"],
+        [/sate|satay/, "sate"],
+        [/bubur/, "bubur"],
+        [/nasgor|nasi goreng/, "nasgor"],
+        [/uduk|lontong/, "uduk"],
+        [/cobek|sambel|sambal|sayur|asem/, "sambal"],
+        [/mie|\bmi\b|bakmi|bakso|pangsit|ramen/, "mie"],
+        [/soto|roscik|rawon|\bsop\b|soup/, "soto"],
+        [/bebek|ayam|lele|pecel|nasi|bakar|geprek/, "nasi"]
+      ];
+      function foodIconId(name) {
+        const n = String(name || "").toLowerCase();
+        for (const [re, id] of ICON_RULES) if (re.test(n)) return id;
+        return "default";
+      }
+      function foodIconHTML(name, extraClass) {
+        return '<span class="thumb' + (extraClass ? " " + extraClass : "") + '"><svg class="food-ic" aria-hidden="true"><use href="#ic-' + foodIconId(name) + '"/></svg></span>';
+      }
+      /* ===== END JS ===== */
+
       function renderMeta() {
         const activeCount = state.items.filter((it) => it.on).length;
         document.getElementById("metaActiveCount").textContent = String(activeCount);
@@ -2424,6 +2498,7 @@
 
             html += `<div class="${rowClasses.join(" ")}" data-slot="${d}-${s}">`;
             html += `<div class="slot-label">${SLOT_SHORT[s]}</div>`;
+            if (item) html += foodIconHTML(item.n);
             html += `<div class="slot-main${shouldPop && !locked ? " slot-pop" : ""}">`;
             if (item) {
               html += `<div class="slot-name-line">`;
@@ -2480,6 +2555,7 @@
             for (const { i, item } of entries) {
               html += `<div class="db-item${item.on ? "" : " is-off"}">`;
               html += `<div class="check-wrap"><input type="checkbox" data-action="toggle-on" data-i="${i}" ${item.on ? "checked" : ""} aria-label="Aktifkan ${esc(item.n)}" /></div>`;
+              html += foodIconHTML(item.n);
               html += `<div class="db-info">`;
               html += `<div class="db-name-line">`;
               html += `<span class="db-name">${esc(item.n)}</span>`;
@@ -2696,6 +2772,7 @@
         const slotLabel = SLOTS[currentSlot];
         const stage = document.getElementById("rouletteStage");
         const kicker = document.getElementById("rouletteKicker");
+        const iconEl = document.getElementById("rouletteIcon");
         const nameEl = document.getElementById("rouletteName");
         const placeEl = document.getElementById("roulettePlace");
         const badgesEl = document.getElementById("rouletteBadges");
@@ -2720,6 +2797,7 @@
 
         if (candidates.length === 0) {
           stage.className = "roulette-stage";
+          iconEl.innerHTML = "";
           nameEl.textContent = "Tidak ada menu aktif";
           placeEl.textContent = `Aktifkan menu ${slotLabel.toLowerCase()} untuk hari ${DAYS[todayIdx]}.`;
           badgesEl.innerHTML = "";
@@ -2742,6 +2820,8 @@
           const winner = state.items[winnerIdx];
           tonightResultIdx = winnerIdx;
           stage.className = "roulette-stage is-winner" + (winner.t === "x" ? " is-treat" : "");
+          nameEl.classList.remove("tick");
+          iconEl.innerHTML = foodIconHTML(winner.n, "thumb-lg");
           nameEl.textContent = winner.n;
           placeEl.textContent = winner.p || "";
           let bHtml = "";
@@ -2759,19 +2839,32 @@
           return;
         }
 
-        const totalSteps = 16;
+        const totalSteps = 30;
         let step = 0;
+        let prevIdx = -1;
         const tick = () => {
           if (step >= totalSteps) {
             finish();
             return;
           }
-          const randEntry = candidates[Math.floor(Math.random() * candidates.length)];
+          const isLastStep = step === totalSteps - 1;
+          let pool = candidates.filter((c) => {
+            if (candidates.length > 1 && c.i === prevIdx) return false;
+            if (isLastStep && c.i === winnerIdx) return false;
+            return true;
+          });
+          if (pool.length === 0) pool = candidates;
+          const randEntry = pool[Math.floor(Math.random() * pool.length)];
+          prevIdx = randEntry.i;
           const it = state.items[randEntry.i];
+          iconEl.innerHTML = foodIconHTML(it.n, "thumb-lg");
           nameEl.textContent = it.n;
           placeEl.textContent = it.p || "";
+          nameEl.classList.remove("tick");
+          void nameEl.offsetWidth;
+          nameEl.classList.add("tick");
           step++;
-          const delay = 45 + Math.pow(step / totalSteps, 2.2) * 165;
+          const delay = 28 + Math.pow(step / totalSteps, 2.8) * 360;
           tonightTimer = setTimeout(tick, delay);
         };
         tick();
