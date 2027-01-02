@@ -1282,6 +1282,7 @@
     }
 
     .field input[type="text"],
+    .field input[type="email"],
     .field select,
     .backup-area {
       min-height: 46px;
@@ -1297,16 +1298,57 @@
     }
 
     .field input[type="text"]::placeholder,
+    .field input[type="email"]::placeholder,
     .backup-area::placeholder {
       color: var(--text-faint);
     }
 
     .field input[type="text"]:focus,
+    .field input[type="email"]:focus,
     .field select:focus,
     .backup-area:focus {
       outline: none;
       background: var(--btn-glass-hover);
       box-shadow: 0 0 0 2px rgba(242, 106, 61, 0.35), var(--input-inset);
+    }
+
+    .empty-state-card {
+      grid-column: 1 / -1;
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state-title {
+      margin: 4px 0 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .empty-state-desc {
+      margin: 0 0 6px;
+      max-width: 440px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .empty-state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .checks-row {
@@ -2129,11 +2171,11 @@
       </div>
 
       <div id="authSignedOutView">
-        <p class="auth-desc">Masuk dengan <strong>Email OTP</strong> atau <strong>Magic Link</strong> agar database makanan dan jadwal mingguan selalu sama di HP dan laptop.</p>
-        <form id="authEmailForm">
+        <p class="auth-desc">Daftar atau masuk dengan <strong>Email OTP</strong> / <strong>Magic Link</strong> untuk mendapatkan dan menyinkronkan database makanan serta jadwal mingguan Anda di semua perangkat.</p>
+        <form id="authEmailForm" autocomplete="off">
           <div class="field">
-            <label for="authEmail">Email terdaftar</label>
-            <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="hellomichaerla@gmail.com" required />
+            <label for="authEmail">Email</label>
+            <input id="authEmail" type="email" inputmode="email" autocomplete="off" placeholder="nama@email.com" required />
           </div>
           <div class="form-footer" style="margin-top: 12px;">
             <button type="submit" class="btn btn-primary" id="btnSendOtp" style="width: 100%;">Kirim kode / link masuk</button>
@@ -2155,7 +2197,7 @@
       <div id="authSignedInView" hidden>
         <div class="auth-account-card">
           <div class="auth-account-email" id="authUserEmail">-</div>
-          <div class="auth-account-meta" id="authSyncMeta">Micha Household · Belum disinkronkan</div>
+          <div class="auth-account-meta" id="authSyncMeta">Belum disinkronkan</div>
         </div>
         <div class="form-footer" style="justify-content: space-between;">
           <button type="button" class="btn btn-danger" id="btnCloudSignOut">Keluar</button>
@@ -2195,7 +2237,6 @@
       const STORAGE_KEY = "meal-v1";
       const SB_URL = "https://mdcfjcporwgrptgmswzt.supabase.co";
       const SB_KEY = "sb_publishable_OQh32owo84WT0Q5xUnK0rw_2WA_t35e";
-      const HOUSEHOLD_ID = "00000000-0000-4000-8000-000000000001";
       const SESSION_KEY = "micha-sb-session-v1";
       const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
       const SLOTS = ["Sarapan", "Makan siang", "Makan malam"];
@@ -2265,6 +2306,8 @@
       let sbSession = null;
       let cloudSyncing = false;
       let cloudAuthorized = false;
+      let currentHouseholdId = null;
+      let currentHouseholdName = "";
       let cloudLastSyncedAt = null;
       let suppressPlanPush = false;
       let planPushTimer = null;
@@ -2410,9 +2453,9 @@
 
         if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
           const items = parsed.items.map(normalizeItem).filter(Boolean);
-          state.items = items.length ? items : cloneCleanItems(SEED_ITEMS);
+          state.items = items;
         } else {
-          state.items = cloneCleanItems(SEED_ITEMS);
+          state.items = [];
         }
 
         const tc = parsed && Number(parsed.treatCount);
@@ -2700,6 +2743,26 @@
       function renderSchedule(popTarget) {
         const grid = document.getElementById("scheduleGrid");
         const todayIdx = getTodayIndex();
+        if (state.items.length === 0) {
+          const isSignedIn = Boolean(sbSession);
+          grid.innerHTML =
+            `<div class="empty-state-card">` +
+            `<span class="thumb thumb-lg" aria-hidden="true"><svg class="food-ic"><use href="#ic-default"/></svg></span>` +
+            `<div class="empty-state-title">${isSignedIn ? "Database Anda masih kosong" : "Belum ada menu terdaftar"}</div>` +
+            `<p class="empty-state-desc">${
+              isSignedIn
+                ? "Tambahkan menu favorit Anda di halaman Database menu atau impor dari cadangan JSON."
+                : "Daftar atau login untuk mendapatkan database makanan pribadi dan menyinkronkan jadwal Anda di semua perangkat."
+            }</p>` +
+            `<div class="empty-state-actions">` +
+            (isSignedIn
+              ? `<button type="button" class="btn btn-primary" data-action="empty-go-add">Tambah menu pertama</button>`
+              : `<button type="button" class="btn btn-primary" data-action="empty-open-auth">Daftar / Login</button>` +
+                `<button type="button" class="btn" data-action="empty-go-db">Buka Database menu</button>`) +
+            `</div></div>`;
+          renderMeta();
+          return;
+        }
         let html = "";
 
         for (let d = 0; d < 7; d++) {
@@ -3165,10 +3228,30 @@
       document.getElementById("scheduleGrid").addEventListener("click", (e) => {
         const btn = e.target.closest("button[data-action]");
         if (!btn || btn.disabled) return;
+        const action = btn.dataset.action;
+        if (action === "empty-open-auth") {
+          setAuthMsg("", "");
+          updateCloudUI();
+          document.getElementById("authEmail").value = "";
+          openModal("authModal");
+          setTimeout(() => document.getElementById("authEmail").focus(), 40);
+          return;
+        }
+        if (action === "empty-go-db" || action === "empty-go-add") {
+          setView("database");
+          if (action === "empty-go-add") {
+            setTimeout(() => {
+              const form = document.getElementById("addForm");
+              form.scrollIntoView({ behavior: "smooth", block: "center" });
+              document.getElementById("addName").focus({ preventScroll: true });
+            }, 120);
+          }
+          return;
+        }
         const d = Number(btn.dataset.d);
         const s = Number(btn.dataset.s);
-        if (btn.dataset.action === "lock") toggleLock(d, s);
-        if (btn.dataset.action === "reroll") rerollSlot(d, s);
+        if (action === "lock") toggleLock(d, s);
+        if (action === "reroll") rerollSlot(d, s);
       });
 
       // Database delegated events
@@ -3400,18 +3483,19 @@
         if (sbSession) {
           signedOutView.hidden = true;
           signedInView.hidden = false;
+          const label = currentHouseholdName || "Database Cloud";
           emailEl.textContent = (sbSession.user && sbSession.user.email) || lastOtpEmail || "Akun Supabase";
           metaEl.textContent = cloudLastSyncedAt
-            ? `Micha Household · Sinkron ${formatClock(cloudLastSyncedAt)}`
+            ? `${label} · Sinkron ${formatClock(cloudLastSyncedAt)}`
             : cloudAuthorized
-              ? "Micha Household · Terhubung"
-              : "Memeriksa akses rumah tangga...";
+              ? `${label} · Terhubung`
+              : "Menyiapkan database pribadi...";
           if (cloudSyncing) {
             setCloudStatus("syncing", "Menyimpan...");
           } else if (cloudAuthorized) {
             setCloudStatus("synced", "Tersinkron");
           } else {
-            setCloudStatus("error", "Belum diizinkan");
+            setCloudStatus("syncing", "Memuat...");
           }
         } else {
           signedOutView.hidden = false;
@@ -3488,7 +3572,7 @@
 
       function itemToDbRow(item, sortOrder) {
         return {
-          household_id: HOUSEHOLD_ID,
+          household_id: currentHouseholdId,
           n: item.n,
           p: item.p || "",
           t: item.t,
@@ -3531,7 +3615,7 @@
       }
 
       async function pushPlanToCloud() {
-        if (!sbSession || !cloudAuthorized) return;
+        if (!sbSession || !cloudAuthorized || !currentHouseholdId) return;
         try {
           cloudSyncing = true;
           updateCloudUI();
@@ -3539,7 +3623,7 @@
             method: "POST",
             headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
             body: JSON.stringify({
-              household_id: HOUSEHOLD_ID,
+              household_id: currentHouseholdId,
               plan: planToCloudIds(),
               lock: state.lock,
               treat_count: state.treatCount
@@ -3626,10 +3710,11 @@
       }
 
       async function cloudReplaceAllItems() {
+        if (!currentHouseholdId) return;
         try {
           cloudSyncing = true;
           updateCloudUI();
-          const delRes = await sbFetch(`/rest/v1/food_items?household_id=eq.${encodeURIComponent(HOUSEHOLD_ID)}`, {
+          const delRes = await sbFetch(`/rest/v1/food_items?household_id=eq.${encodeURIComponent(currentHouseholdId)}`, {
             method: "DELETE"
           });
           if (!delRes.ok) throw new Error("CLEAR_FAILED");
@@ -3673,21 +3758,27 @@
             }
           }
 
-          const memRes = await sbFetch(`/rest/v1/household_members?select=household_id,email&household_id=eq.${HOUSEHOLD_ID}`, { method: "GET" });
-          if (!memRes.ok) throw new Error("MEM_CHECK_FAILED");
-          const members = await memRes.json();
-          if (!Array.isArray(members) || members.length === 0) {
+          const rpcRes = await sbFetch(`/rest/v1/rpc/ensure_my_household`, {
+            method: "POST",
+            body: "{}"
+          });
+          if (!rpcRes.ok) throw new Error("HOUSEHOLD_INIT_FAILED");
+          const hhRows = await rpcRes.json();
+          const hh = Array.isArray(hhRows) && hhRows[0] ? hhRows[0] : null;
+          if (!hh || !hh.household_id) {
             cloudAuthorized = false;
             cloudSyncing = false;
             updateCloudUI();
-            setAuthMsg("Email ini belum terdaftar di Micha Household sehingga tidak dapat mengakses database.", "error");
+            setAuthMsg("Gagal menyiapkan database pribadi untuk akun ini.", "error");
             return;
           }
+          currentHouseholdId = hh.household_id;
+          currentHouseholdName = hh.household_name || "Database Pribadi";
           cloudAuthorized = true;
 
           const [itemsRes, planRes] = await Promise.all([
-            sbFetch(`/rest/v1/food_items?select=id,n,p,t,r,wd,ev,is_active,sort_order&household_id=eq.${HOUSEHOLD_ID}&order=sort_order.asc,created_at.asc`, { method: "GET" }),
-            sbFetch(`/rest/v1/meal_plans?select=plan,lock,treat_count,updated_at&household_id=eq.${HOUSEHOLD_ID}`, { method: "GET" })
+            sbFetch(`/rest/v1/food_items?select=id,n,p,t,r,wd,ev,is_active,sort_order&household_id=eq.${encodeURIComponent(currentHouseholdId)}&order=sort_order.asc,created_at.asc`, { method: "GET" }),
+            sbFetch(`/rest/v1/meal_plans?select=plan,lock,treat_count,updated_at&household_id=eq.${encodeURIComponent(currentHouseholdId)}`, { method: "GET" })
           ]);
           if (!itemsRes.ok || !planRes.ok) throw new Error("FETCH_FAILED");
 
@@ -3695,9 +3786,7 @@
           const remotePlans = await planRes.json();
 
           suppressPlanPush = true;
-          if (Array.isArray(remoteItems) && remoteItems.length > 0) {
-            state.items = remoteItems.map(dbRowToItem);
-          }
+          state.items = Array.isArray(remoteItems) ? remoteItems.map(dbRowToItem) : [];
 
           const remotePlan = Array.isArray(remotePlans) && remotePlans[0] ? remotePlans[0] : null;
           if (remotePlan) {
@@ -3818,6 +3907,9 @@
       document.getElementById("btnCloudStatus").addEventListener("click", () => {
         setAuthMsg("", "");
         updateCloudUI();
+        if (!sbSession) {
+          document.getElementById("authEmail").value = "";
+        }
         openModal("authModal");
       });
 
@@ -3852,9 +3944,18 @@
         }
         clearTimeout(planPushTimer);
         cloudAuthorized = false;
+        currentHouseholdId = null;
+        currentHouseholdName = "";
         cloudLastSyncedAt = null;
+        lastOtpEmail = "";
+        document.getElementById("authEmail").value = "";
         saveSession(null);
-        setAuthMsg("Anda sudah keluar. Data tetap tersimpan lokal di perangkat ini.", "");
+        state.items = [];
+        state.plan = makeEmptyGrid(null);
+        state.lock = makeEmptyGrid(false);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        renderAll(null);
+        setAuthMsg("Anda sudah keluar. Daftar atau login lagi untuk membuka database Anda.", "");
         showToast("Keluar dari cloud.");
       });
 
