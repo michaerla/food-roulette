@@ -272,6 +272,148 @@
       font-weight: 600;
     }
 
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cloud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .cloud-pill:hover {
+      background: var(--btn-glass-hover);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .cloud-pill:active {
+      transform: scale(0.98);
+    }
+
+    .cloud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      flex-shrink: 0;
+    }
+
+    .cloud-pill[data-status="synced"] .cloud-dot {
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(45, 122, 77, 0.18);
+    }
+
+    .cloud-pill[data-status="syncing"] .cloud-dot {
+      background: var(--accent);
+      animation: cloudPulse 1s ease-in-out infinite;
+    }
+
+    .cloud-pill[data-status="offline"] .cloud-dot,
+    .cloud-pill[data-status="error"] .cloud-dot {
+      background: var(--danger);
+    }
+
+    .cloud-pill[data-status="signed-out"] .cloud-dot {
+      background: #d99b26;
+    }
+
+    @keyframes cloudPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .auth-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .auth-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .auth-msg:empty {
+      display: none;
+    }
+
+    .auth-msg.is-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(224, 82, 122, 0.30);
+    }
+
+    .auth-msg.is-ok {
+      background: rgba(45, 122, 77, 0.12);
+      color: var(--ok);
+      border-color: rgba(45, 122, 77, 0.28);
+    }
+
+    .auth-account-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .auth-account-email {
+      font-weight: 600;
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    .auth-account-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .auth-otp-step {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .auth-otp-step[hidden],
+    #authSignedOutView[hidden],
+    #authSignedInView[hidden] {
+      display: none !important;
+    }
+
+    #authOtp {
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
     .greeting-card {
       position: relative;
       overflow: hidden;
@@ -1707,8 +1849,14 @@
             <p class="hero-sub">Jadwal makan 7 hari tanpa bingung pilih menu favorit.</p>
           </div>
         </div>
-        <div class="hero-meta" id="heroMeta">
-          <strong id="metaActiveCount">0</strong> menu aktif
+        <div class="hero-pills">
+          <div class="hero-meta" id="heroMeta">
+            <strong id="metaActiveCount">0</strong> menu aktif
+          </div>
+          <button type="button" class="cloud-pill" id="btnCloudStatus" data-status="signed-out" aria-label="Status sinkronisasi cloud">
+            <span class="cloud-dot" aria-hidden="true"></span>
+            <span id="cloudStatusText">Masuk cloud</span>
+          </button>
         </div>
       </div>
 
@@ -1968,6 +2116,57 @@
     </div>
   </div>
 
+  <!-- Cloud Sync / Email OTP Modal -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-head">
+        <h3 id="authTitle">Sinkronisasi Cloud</h3>
+        <button type="button" class="icon-btn" data-close="authModal" aria-label="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="authSignedOutView">
+        <p class="auth-desc">Masuk dengan <strong>Email OTP</strong> atau <strong>Magic Link</strong> agar database makanan dan jadwal mingguan selalu sama di HP dan laptop.</p>
+        <form id="authEmailForm">
+          <div class="field">
+            <label for="authEmail">Email terdaftar</label>
+            <input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="hellomichaerla@gmail.com" required />
+          </div>
+          <div class="form-footer" style="margin-top: 12px;">
+            <button type="submit" class="btn btn-primary" id="btnSendOtp" style="width: 100%;">Kirim kode / link masuk</button>
+          </div>
+        </form>
+
+        <form id="authOtpForm" class="auth-otp-step" hidden>
+          <div class="field">
+            <label for="authOtp">Kode OTP (jika memakai template OTP)</label>
+            <input id="authOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="123456" required />
+          </div>
+          <div class="form-footer" style="margin-top: 12px; justify-content: space-between;">
+            <button type="button" class="btn" id="btnResendOtp">Kirim ulang</button>
+            <button type="submit" class="btn btn-primary" id="btnVerifyOtp">Verifikasi &amp; Masuk</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="authSignedInView" hidden>
+        <div class="auth-account-card">
+          <div class="auth-account-email" id="authUserEmail">-</div>
+          <div class="auth-account-meta" id="authSyncMeta">Micha Household · Belum disinkronkan</div>
+        </div>
+        <div class="form-footer" style="justify-content: space-between;">
+          <button type="button" class="btn btn-danger" id="btnCloudSignOut">Keluar</button>
+          <button type="button" class="btn btn-primary" id="btnCloudSyncNow">Sinkronkan sekarang</button>
+        </div>
+      </div>
+
+      <div class="auth-msg" id="authMsg" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
   <!-- Confirm Delete Modal -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-card" style="max-width: 400px;">
@@ -1994,6 +2193,10 @@
       "use strict";
 
       const STORAGE_KEY = "meal-v1";
+      const SB_URL = "https://mdcfjcporwgrptgmswzt.supabase.co";
+      const SB_KEY = "sb_publishable_OQh32owo84WT0Q5xUnK0rw_2WA_t35e";
+      const HOUSEHOLD_ID = "00000000-0000-4000-8000-000000000001";
+      const SESSION_KEY = "micha-sb-session-v1";
       const DAYS = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
       const SLOTS = ["Sarapan", "Makan siang", "Makan malam"];
       const SLOT_SHORT = ["Sarapan", "Siang", "Malam"];
@@ -2059,6 +2262,13 @@
       let tonightResultSlot = 2;
       let tonightTimer = null;
       let toastTimer = null;
+      let sbSession = null;
+      let cloudSyncing = false;
+      let cloudAuthorized = false;
+      let cloudLastSyncedAt = null;
+      let suppressPlanPush = false;
+      let planPushTimer = null;
+      let lastOtpEmail = "";
 
       // Helpers
       function makeEmptyGrid(val) {
@@ -2081,7 +2291,8 @@
         const t = raw.t === "b" || raw.t === "m" || raw.t === "x" ? raw.t : "m";
         const rNum = Number(raw.r);
         const r = rNum === 1 || rNum === 2 || rNum === 3 ? rNum : 2;
-        return {
+        const id = typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : null;
+        const obj = {
           n: name,
           p: typeof raw.p === "string" ? raw.p.trim() : "",
           t: t,
@@ -2090,6 +2301,8 @@
           ev: Boolean(raw.ev),
           on: raw.on === false ? false : true
         };
+        if (id) obj.id = id;
+        return obj;
       }
 
       function cloneCleanItems(items) {
@@ -2102,6 +2315,22 @@
           ev: Boolean(it.ev),
           on: Boolean(it.on)
         }));
+      }
+
+      function cloneItemsForStorage(items) {
+        return items.map((it) => {
+          const obj = {
+            n: it.n,
+            p: it.p || "",
+            t: it.t,
+            r: it.r,
+            wd: Boolean(it.wd),
+            ev: Boolean(it.ev),
+            on: Boolean(it.on)
+          };
+          if (it.id) obj.id = it.id;
+          return obj;
+        });
       }
 
       function getTodayIndex() {
@@ -2153,10 +2382,10 @@
         }, 2400);
       }
 
-      function saveState() {
+      function saveState(skipPlanPush = false) {
         try {
           const payload = {
-            items: cloneCleanItems(state.items),
+            items: cloneItemsForStorage(state.items),
             plan: state.plan,
             lock: state.lock,
             treatCount: state.treatCount
@@ -2164,6 +2393,9 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
         } catch (err) {
           // Storage unavailable / quota exceeded
+        }
+        if (!skipPlanPush && !suppressPlanPush && sbSession && cloudAuthorized) {
+          schedulePlanPush();
         }
       }
 
@@ -2702,10 +2934,13 @@
           }
         }
 
-        saveState();
+        saveState(true);
         closeModal("confirmModal");
         renderAll(null);
         if (removed) showToast(`"${removed.n}" dihapus.`);
+        if (removed && removed.id && sbSession && cloudAuthorized) {
+          cloudDeleteItem(removed.id).then(() => pushPlanToCloud());
+        }
       }
 
       // Edit Item Flow
@@ -2740,6 +2975,7 @@
           ev: document.getElementById("editEv").checked,
           on: state.items[idx].on
         };
+        if (state.items[idx].id) updated.id = state.items[idx].id;
         state.items[idx] = updated;
 
         // Clear any slot holding this item if new rules forbid it
@@ -2754,7 +2990,7 @@
           }
         }
 
-        saveState();
+        saveState(cleared === 0);
         closeModal("editModal");
         renderAll(null);
         showToast(
@@ -2762,6 +2998,9 @@
             ? `Menu diperbarui (${cleared} slot dikosongkan karena aturan berubah).`
             : "Perubahan menu disimpan."
         );
+        if (updated.id && sbSession && cloudAuthorized) {
+          cloudUpdateItem(updated);
+        }
       }
 
       // Roulette Sekarang (deteksi otomatis sarapan / makan siang / makan malam dari jam perangkat)
@@ -2917,6 +3156,7 @@
       });
 
       window.addEventListener("hashchange", () => {
+        if (window.location.hash && window.location.hash.indexOf("access_token=") !== -1) return;
         const isDb = window.location.hash === "#database";
         setView(isDb ? "database" : "schedule", false);
       });
@@ -2940,13 +3180,15 @@
 
         if (el.dataset.action === "toggle-on") {
           state.items[i].on = el.checked;
-          saveState();
+          saveState(true);
           renderDatabase();
+          if (state.items[i].id && sbSession && cloudAuthorized) cloudUpdateItem(state.items[i]);
         } else if (el.dataset.action === "rating") {
           const r = Number(el.value);
           state.items[i].r = r === 1 || r === 2 || r === 3 ? r : 2;
           el.dataset.rating = String(state.items[i].r);
-          saveState();
+          saveState(true);
+          if (state.items[i].id && sbSession && cloudAuthorized) cloudUpdateItem(state.items[i]);
         }
       });
 
@@ -2988,8 +3230,11 @@
         };
 
         state.items.push(newItem);
-        saveState();
+        saveState(true);
         renderDatabase();
+        if (sbSession && cloudAuthorized) {
+          cloudInsertItem(newItem, state.items.length - 1);
+        }
 
         nameInput.value = "";
         placeInput.value = "";
@@ -3067,15 +3312,576 @@
         state.items = normalized;
         state.plan = makeEmptyGrid(null);
         state.lock = makeEmptyGrid(false);
+        suppressPlanPush = true;
         generateWeek(true);
+        suppressPlanPush = false;
         renderDatabase();
         showToast(`Berhasil memuat ${normalized.length} menu dari JSON.`);
+        if (sbSession && cloudAuthorized) {
+          cloudReplaceAllItems();
+        }
+      });
+
+      // ===== Supabase Cloud Sync & Email OTP / Magic Link =====
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(SESSION_KEY);
+          if (!raw) return null;
+          const s = JSON.parse(raw);
+          return s && s.access_token ? s : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveSession(session) {
+        sbSession = session;
+        try {
+          if (session) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          } else {
+            localStorage.removeItem(SESSION_KEY);
+          }
+        } catch (err) {
+          // Ignore storage error
+        }
+        updateCloudUI();
+      }
+
+      function parseMagicLinkHash() {
+        const hash = window.location.hash || "";
+        if (hash.indexOf("access_token=") === -1) return false;
+        const params = new URLSearchParams(hash.replace(/^#/, ""));
+        const accessToken = params.get("access_token");
+        const refreshToken = params.get("refresh_token");
+        const expiresIn = Number(params.get("expires_in")) || 3600;
+        if (!accessToken) return false;
+        const session = {
+          access_token: accessToken,
+          refresh_token: refreshToken || "",
+          expires_at: Math.floor(Date.now() / 1000) + expiresIn,
+          user: null
+        };
+        saveSession(session);
+        try {
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          } else {
+            window.location.hash = "";
+          }
+        } catch (err) {
+          // Ignore
+        }
+        return true;
+      }
+
+      function setCloudStatus(status, label) {
+        const pill = document.getElementById("btnCloudStatus");
+        const text = document.getElementById("cloudStatusText");
+        if (!pill || !text) return;
+        pill.dataset.status = status;
+        text.textContent = label;
+      }
+
+      function setAuthMsg(msg, kind) {
+        const el = document.getElementById("authMsg");
+        if (!el) return;
+        el.textContent = msg || "";
+        el.className = "auth-msg" + (kind ? " is-" + kind : "");
+      }
+
+      function updateCloudUI() {
+        const signedOutView = document.getElementById("authSignedOutView");
+        const signedInView = document.getElementById("authSignedInView");
+        const emailEl = document.getElementById("authUserEmail");
+        const metaEl = document.getElementById("authSyncMeta");
+        if (!signedOutView || !signedInView) return;
+
+        if (sbSession) {
+          signedOutView.hidden = true;
+          signedInView.hidden = false;
+          emailEl.textContent = (sbSession.user && sbSession.user.email) || lastOtpEmail || "Akun Supabase";
+          metaEl.textContent = cloudLastSyncedAt
+            ? `Micha Household · Sinkron ${formatClock(cloudLastSyncedAt)}`
+            : cloudAuthorized
+              ? "Micha Household · Terhubung"
+              : "Memeriksa akses rumah tangga...";
+          if (cloudSyncing) {
+            setCloudStatus("syncing", "Menyimpan...");
+          } else if (cloudAuthorized) {
+            setCloudStatus("synced", "Tersinkron");
+          } else {
+            setCloudStatus("error", "Belum diizinkan");
+          }
+        } else {
+          signedOutView.hidden = false;
+          signedInView.hidden = true;
+          setCloudStatus("signed-out", "Masuk cloud");
+        }
+      }
+
+      async function sbRefreshSession() {
+        if (!sbSession || !sbSession.refresh_token) return false;
+        try {
+          const res = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+            method: "POST",
+            headers: {
+              "apikey": SB_KEY,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ refresh_token: sbSession.refresh_token })
+          });
+          if (!res.ok) {
+            saveSession(null);
+            cloudAuthorized = false;
+            return false;
+          }
+          const data = await res.json();
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || sbSession.refresh_token,
+            expires_at: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600),
+            user: data.user || sbSession.user || null
+          });
+          return true;
+        } catch (err) {
+          setCloudStatus("offline", "Offline");
+          return false;
+        }
+      }
+
+      async function sbFetch(path, options = {}, retried = false) {
+        if (!sbSession) throw new Error("NOT_SIGNED_IN");
+        const nowSec = Math.floor(Date.now() / 1000);
+        if (sbSession.expires_at && sbSession.expires_at - 60 < nowSec) {
+          const refreshed = await sbRefreshSession();
+          if (!refreshed) throw new Error("SESSION_EXPIRED");
+        }
+        const headers = Object.assign(
+          {
+            "apikey": SB_KEY,
+            "Authorization": `Bearer ${sbSession.access_token}`,
+            "Content-Type": "application/json"
+          },
+          options.headers || {}
+        );
+        const res = await fetch(`${SB_URL}${path}`, Object.assign({}, options, { headers }));
+        if (res.status === 401 && !retried) {
+          const refreshed = await sbRefreshSession();
+          if (refreshed) return sbFetch(path, options, true);
+        }
+        return res;
+      }
+
+      function dbRowToItem(row) {
+        return {
+          id: row.id,
+          n: row.n,
+          p: row.p || "",
+          t: row.t,
+          r: Number(row.r) || 2,
+          wd: Boolean(row.wd),
+          ev: Boolean(row.ev),
+          on: row.is_active !== false
+        };
+      }
+
+      function itemToDbRow(item, sortOrder) {
+        return {
+          household_id: HOUSEHOLD_ID,
+          n: item.n,
+          p: item.p || "",
+          t: item.t,
+          r: Number(item.r) || 2,
+          wd: Boolean(item.wd),
+          ev: Boolean(item.ev),
+          is_active: Boolean(item.on),
+          sort_order: typeof sortOrder === "number" ? sortOrder : 0
+        };
+      }
+
+      function planToCloudIds() {
+        return state.plan.map((row) =>
+          row.map((idx) => (idx !== null && state.items[idx] && state.items[idx].id ? state.items[idx].id : null))
+        );
+      }
+
+      function planFromCloudIds(cloudPlan) {
+        const idToIdx = new Map();
+        for (let i = 0; i < state.items.length; i++) {
+          if (state.items[i].id) idToIdx.set(state.items[i].id, i);
+        }
+        const out = makeEmptyGrid(null);
+        if (!Array.isArray(cloudPlan) || cloudPlan.length !== 7) return out;
+        for (let d = 0; d < 7; d++) {
+          for (let s = 0; s < 3; s++) {
+            const val = cloudPlan[d] && cloudPlan[d][s];
+            out[d][s] = typeof val === "string" && idToIdx.has(val) ? idToIdx.get(val) : null;
+          }
+        }
+        return out;
+      }
+
+      function schedulePlanPush() {
+        if (!sbSession || !cloudAuthorized) return;
+        clearTimeout(planPushTimer);
+        planPushTimer = setTimeout(() => {
+          pushPlanToCloud();
+        }, 350);
+      }
+
+      async function pushPlanToCloud() {
+        if (!sbSession || !cloudAuthorized) return;
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+          const res = await sbFetch(`/rest/v1/meal_plans?on_conflict=household_id`, {
+            method: "POST",
+            headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
+            body: JSON.stringify({
+              household_id: HOUSEHOLD_ID,
+              plan: planToCloudIds(),
+              lock: state.lock,
+              treat_count: state.treatCount
+            })
+          });
+          cloudSyncing = false;
+          if (!res.ok) throw new Error("PLAN_SAVE_FAILED");
+          cloudLastSyncedAt = new Date();
+          updateCloudUI();
+        } catch (err) {
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+        }
+      }
+
+      async function cloudInsertItem(item, sortOrder) {
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+          const res = await sbFetch(`/rest/v1/food_items`, {
+            method: "POST",
+            headers: { "Prefer": "return=representation" },
+            body: JSON.stringify(itemToDbRow(item, sortOrder))
+          });
+          cloudSyncing = false;
+          if (!res.ok) throw new Error("INSERT_FAILED");
+          const rows = await res.json();
+          if (rows && rows[0] && rows[0].id) {
+            item.id = rows[0].id;
+            saveState(true);
+          }
+          cloudLastSyncedAt = new Date();
+          updateCloudUI();
+        } catch (err) {
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+        }
+      }
+
+      async function cloudUpdateItem(item) {
+        if (!item || !item.id) return;
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+          const res = await sbFetch(`/rest/v1/food_items?id=eq.${encodeURIComponent(item.id)}`, {
+            method: "PATCH",
+            headers: { "Prefer": "return=minimal" },
+            body: JSON.stringify({
+              n: item.n,
+              p: item.p || "",
+              t: item.t,
+              r: Number(item.r) || 2,
+              wd: Boolean(item.wd),
+              ev: Boolean(item.ev),
+              is_active: Boolean(item.on)
+            })
+          });
+          cloudSyncing = false;
+          if (!res.ok) throw new Error("UPDATE_FAILED");
+          cloudLastSyncedAt = new Date();
+          updateCloudUI();
+        } catch (err) {
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+        }
+      }
+
+      async function cloudDeleteItem(itemId) {
+        if (!itemId) return;
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+          const res = await sbFetch(`/rest/v1/food_items?id=eq.${encodeURIComponent(itemId)}`, {
+            method: "DELETE"
+          });
+          cloudSyncing = false;
+          if (!res.ok) throw new Error("DELETE_FAILED");
+          cloudLastSyncedAt = new Date();
+          updateCloudUI();
+        } catch (err) {
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+        }
+      }
+
+      async function cloudReplaceAllItems() {
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+          const delRes = await sbFetch(`/rest/v1/food_items?household_id=eq.${encodeURIComponent(HOUSEHOLD_ID)}`, {
+            method: "DELETE"
+          });
+          if (!delRes.ok) throw new Error("CLEAR_FAILED");
+          const rowsPayload = state.items.map((it, idx) => itemToDbRow(it, idx + 1));
+          const insRes = await sbFetch(`/rest/v1/food_items`, {
+            method: "POST",
+            headers: { "Prefer": "return=representation" },
+            body: JSON.stringify(rowsPayload)
+          });
+          if (!insRes.ok) throw new Error("BULK_INSERT_FAILED");
+          const inserted = await insRes.json();
+          if (Array.isArray(inserted) && inserted.length === state.items.length) {
+            inserted.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+            for (let i = 0; i < state.items.length; i++) {
+              state.items[i].id = inserted[i].id;
+            }
+            saveState(true);
+          }
+          cloudSyncing = false;
+          await pushPlanToCloud();
+          showToast("Impor JSON tersinkron ke cloud.");
+        } catch (err) {
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+          showToast("Data lokal diperbarui, gagal kirim ke cloud.");
+        }
+      }
+
+      async function syncFromCloud(showFeedback = false) {
+        if (!sbSession) return;
+        try {
+          cloudSyncing = true;
+          updateCloudUI();
+
+          if (!sbSession.user) {
+            const uRes = await sbFetch(`/auth/v1/user`, { method: "GET" });
+            if (uRes.ok) {
+              const userData = await uRes.json();
+              sbSession.user = userData;
+              saveSession(sbSession);
+            }
+          }
+
+          const memRes = await sbFetch(`/rest/v1/household_members?select=household_id,email&household_id=eq.${HOUSEHOLD_ID}`, { method: "GET" });
+          if (!memRes.ok) throw new Error("MEM_CHECK_FAILED");
+          const members = await memRes.json();
+          if (!Array.isArray(members) || members.length === 0) {
+            cloudAuthorized = false;
+            cloudSyncing = false;
+            updateCloudUI();
+            setAuthMsg("Email ini belum terdaftar di Micha Household sehingga tidak dapat mengakses database.", "error");
+            return;
+          }
+          cloudAuthorized = true;
+
+          const [itemsRes, planRes] = await Promise.all([
+            sbFetch(`/rest/v1/food_items?select=id,n,p,t,r,wd,ev,is_active,sort_order&household_id=eq.${HOUSEHOLD_ID}&order=sort_order.asc,created_at.asc`, { method: "GET" }),
+            sbFetch(`/rest/v1/meal_plans?select=plan,lock,treat_count,updated_at&household_id=eq.${HOUSEHOLD_ID}`, { method: "GET" })
+          ]);
+          if (!itemsRes.ok || !planRes.ok) throw new Error("FETCH_FAILED");
+
+          const remoteItems = await itemsRes.json();
+          const remotePlans = await planRes.json();
+
+          suppressPlanPush = true;
+          if (Array.isArray(remoteItems) && remoteItems.length > 0) {
+            state.items = remoteItems.map(dbRowToItem);
+          }
+
+          const remotePlan = Array.isArray(remotePlans) && remotePlans[0] ? remotePlans[0] : null;
+          if (remotePlan) {
+            state.plan = planFromCloudIds(remotePlan.plan);
+            if (Array.isArray(remotePlan.lock) && remotePlan.lock.length === 7) {
+              for (let d = 0; d < 7; d++) {
+                for (let s = 0; s < 3; s++) {
+                  state.lock[d][s] = Boolean(remotePlan.lock[d] && remotePlan.lock[d][s] && state.plan[d][s] !== null);
+                }
+              }
+            }
+            const tc = Number(remotePlan.treat_count);
+            state.treatCount = tc === 0 || tc === 1 || tc === 2 ? tc : 1;
+            const hasAny = state.plan.some((row) => row.some((v) => v !== null));
+            if (!hasAny) {
+              generateWeek(false);
+              suppressPlanPush = false;
+              await pushPlanToCloud();
+            }
+          } else {
+            generateWeek(false);
+            suppressPlanPush = false;
+            await pushPlanToCloud();
+          }
+
+          suppressPlanPush = false;
+          saveState(true);
+          renderAll(null);
+          cloudLastSyncedAt = new Date();
+          cloudSyncing = false;
+          updateCloudUI();
+          if (showFeedback) {
+            setAuthMsg("Database makanan & jadwal sudah tersinkron.", "ok");
+            showToast("Tersinkron dengan cloud!");
+          }
+        } catch (err) {
+          suppressPlanPush = false;
+          cloudSyncing = false;
+          setCloudStatus("offline", "Offline");
+          if (showFeedback) {
+            setAuthMsg("Gagal menyambung ke cloud. Menggunakan cache lokal.", "error");
+          }
+        }
+      }
+
+      async function sendEmailOtp(email) {
+        const cleanEmail = email.trim().toLowerCase();
+        if (!cleanEmail) return;
+        const btn = document.getElementById("btnSendOtp");
+        btn.disabled = true;
+        setAuthMsg("Mengirim email...", "");
+        try {
+          const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+          const endpoint = isHttp
+            ? `${SB_URL}/auth/v1/otp?redirect_to=${encodeURIComponent(window.location.origin + window.location.pathname)}`
+            : `${SB_URL}/auth/v1/otp`;
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: cleanEmail, create_user: true })
+          });
+          btn.disabled = false;
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            setAuthMsg(errData.msg || errData.error_description || "Gagal mengirim email masuk.", "error");
+            return;
+          }
+          lastOtpEmail = cleanEmail;
+          document.getElementById("authOtpForm").hidden = false;
+          setAuthMsg("Email terkirim! Cek inbox/spam lalu klik Magic Link untuk masuk (atau masukkan kode OTP jika tersedia).", "ok");
+        } catch (err) {
+          btn.disabled = false;
+          setAuthMsg("Tidak ada koneksi internet. Coba lagi nanti.", "error");
+        }
+      }
+
+      async function verifyEmailOtp(token) {
+        const cleanToken = token.trim();
+        const email = (document.getElementById("authEmail").value || lastOtpEmail).trim().toLowerCase();
+        if (!email || !cleanToken) return;
+        const btn = document.getElementById("btnVerifyOtp");
+        btn.disabled = true;
+        setAuthMsg("Memverifikasi kode...", "");
+        try {
+          const res = await fetch(`${SB_URL}/auth/v1/verify`, {
+            method: "POST",
+            headers: { "apikey": SB_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({
+              type: "email",
+              email: email,
+              token: cleanToken
+            })
+          });
+          btn.disabled = false;
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            setAuthMsg(errData.msg || errData.error_description || "Kode OTP tidak valid atau sudah kedaluwarsa.", "error");
+            return;
+          }
+          const data = await res.json();
+          saveSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token || "",
+            expires_at: Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600),
+            user: data.user || { email }
+          });
+          document.getElementById("authOtp").value = "";
+          document.getElementById("authOtpForm").hidden = true;
+          setAuthMsg("Berhasil masuk! Menyinkronkan data...", "ok");
+          await syncFromCloud(true);
+        } catch (err) {
+          btn.disabled = false;
+          setAuthMsg("Gagal verifikasi karena masalah jaringan.", "error");
+        }
+      }
+
+      // Cloud UI Events
+      document.getElementById("btnCloudStatus").addEventListener("click", () => {
+        setAuthMsg("", "");
+        updateCloudUI();
+        openModal("authModal");
+      });
+
+      document.getElementById("authEmailForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendEmailOtp(document.getElementById("authEmail").value);
+      });
+
+      document.getElementById("btnResendOtp").addEventListener("click", () => {
+        sendEmailOtp(document.getElementById("authEmail").value || lastOtpEmail);
+      });
+
+      document.getElementById("authOtpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        verifyEmailOtp(document.getElementById("authOtp").value);
+      });
+
+      document.getElementById("btnCloudSyncNow").addEventListener("click", () => {
+        syncFromCloud(true);
+      });
+
+      document.getElementById("btnCloudSignOut").addEventListener("click", async () => {
+        try {
+          if (sbSession) {
+            await fetch(`${SB_URL}/auth/v1/logout`, {
+              method: "POST",
+              headers: { "apikey": SB_KEY, "Authorization": `Bearer ${sbSession.access_token}` }
+            });
+          }
+        } catch (err) {
+          // Ignore network error on logout
+        }
+        clearTimeout(planPushTimer);
+        cloudAuthorized = false;
+        cloudLastSyncedAt = null;
+        saveSession(null);
+        setAuthMsg("Anda sudah keluar. Data tetap tersimpan lokal di perangkat ini.", "");
+        showToast("Keluar dari cloud.");
+      });
+
+      window.addEventListener("focus", () => {
+        if (sbSession && cloudAuthorized && !cloudSyncing) {
+          syncFromCloud(false);
+        }
+      });
+
+      window.addEventListener("online", () => {
+        if (sbSession && !cloudSyncing) {
+          syncFromCloud(false);
+        }
       });
 
       // Init
       loadState();
       renderAll(null);
+      const fromMagicLink = parseMagicLinkHash();
+      if (!fromMagicLink) {
+        sbSession = loadSession();
+      }
+      updateCloudUI();
       setView(window.location.hash === "#database" ? "database" : "schedule", false);
+      if (sbSession) {
+        syncFromCloud(fromMagicLink);
+      }
     })();
 
     // Sapaan hero berdasarkan jam perangkat (mandiri)
